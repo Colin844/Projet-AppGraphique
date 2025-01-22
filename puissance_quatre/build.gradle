@@ -20,7 +20,7 @@ def configCommune = {
 
 def configApp = {
    configure configCommune
-   mainClass = "puissance_quattre.AppMonProjet"
+   mainClass = "puissance_quatre.AppPuissanceQuatre"
    jvmArgs('-Dsun.java2d.opengl=true')
 }
 
@@ -60,16 +60,16 @@ def configCharlie = {
    configure configFr
 }
 
-task(puissance_quattre, dependsOn: 'classes', type: JavaExec) {
+task(puissance_quatre, dependsOn: 'classes', type: JavaExec) {
    configure configApp
 }
 
-task(puissance_quattreFr, dependsOn: 'classes', type: JavaExec) {
+task(puissance_quatreFr, dependsOn: 'classes', type: JavaExec) {
    configure configApp
    configure configFr
 }
 
-task(puissance_quattreEn, dependsOn: 'classes', type: JavaExec) {
+task(puissance_quatreEn, dependsOn: 'classes', type: JavaExec) {
    configure configApp
    configure configEn
 }
