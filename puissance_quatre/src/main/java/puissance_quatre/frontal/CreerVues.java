@@ -4,7 +4,7 @@ import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
 import ca.ntro.app.frontend.ViewLoader;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
-import puissance_quatre.frontal.vues.VueFileAttente;
+import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.vues.VueRacine;
 
 public class CreerVues {
@@ -41,15 +41,15 @@ public class CreerVues {
 
     private static void creerVueFileAttente(FrontendTasks subTasks) {
 
-        subTasks.task(create(VueFileAttente.class))
+        subTasks.task(create(VueTutoriel.class))
 
-                .waitsFor(viewLoader(VueFileAttente.class))
+                .waitsFor(viewLoader(VueTutoriel.class))
 
                 .executesAndReturnsValue(inputs -> {
 
-                    ViewLoader<VueFileAttente> viewLoader = inputs.get(viewLoader(VueFileAttente.class));
+                    ViewLoader<VueTutoriel> viewLoader = inputs.get(viewLoader(VueTutoriel.class));
 
-                    VueFileAttente vueFileAttente = viewLoader.createView();
+                    VueTutoriel vueFileAttente = viewLoader.createView();
 
                     return vueFileAttente;
                 });

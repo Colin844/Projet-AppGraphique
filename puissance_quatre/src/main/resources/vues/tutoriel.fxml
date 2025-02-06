@@ -4,8 +4,9 @@
     <?import javafx.scene.control.* ?>
     <?import javafx.scene.image.* ?>
 
+<HBox>
     <VBox xmlns:fx="http://javafx.com/fxml"
-        fx:controller="puissance_quatre.frontal.vues.VueFileAttente" 
+        fx:controller="puissance_quatre.frontal.vues.VueTutoriel" 
         styleClass="conteneur"
         id="vue-file-attente">
 
@@ -16,9 +17,13 @@
         </ImageView>
 
         <Button 
-            text="%debuterPartie"
+            text="%retourAccueil"
             styleClass="gros-bouton"
             id="bouton-debuter-partie">
         </Button>
 
     </VBox>
+    <VBox>
+        <Button text="test"></Button>
+    </VBox>
+</HBox>

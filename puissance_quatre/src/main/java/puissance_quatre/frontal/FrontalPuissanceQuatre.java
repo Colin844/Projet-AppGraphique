@@ -7,7 +7,7 @@ import ca.ntro.app.frontend.ViewRegistrarFx;
 import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import puissance_quatre.frontal.taches.PremierAffichage;
-import puissance_quatre.frontal.vues.VueFileAttente;
+import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.vues.VueRacine;
 
 public class FrontalPuissanceQuatre implements FrontendFx {
@@ -22,7 +22,7 @@ public class FrontalPuissanceQuatre implements FrontendFx {
 
         registrar.registerView(VueRacine.class, "/vues/racine.fxml");
 
-        registrar.registerView(VueFileAttente.class, "/vues/file_attente.fxml");
+        registrar.registerView(VueTutoriel.class, "/vues/tutoriel.fxml");
 
         // registrar.registerStylesheet("/style/dev.css");
         registrar.registerStylesheet("/style/prod.css");

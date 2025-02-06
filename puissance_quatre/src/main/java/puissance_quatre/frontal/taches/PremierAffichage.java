@@ -3,7 +3,7 @@ package puissance_quatre.frontal.taches;
 import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
 import ca.ntro.app.tasks.frontend.FrontendTasks;
-import puissance_quatre.frontal.vues.VueFileAttente;
+import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.vues.VueRacine;
 import ca.ntro.app.services.Window;
 
@@ -66,12 +66,12 @@ public class PremierAffichage {
 
                 .waitsFor(created(VueRacine.class))
 
-                .waitsFor(created(VueFileAttente.class))
+                .waitsFor(created(VueTutoriel.class))
 
                 .executes(inputs -> {
 
                     VueRacine vueRacine = inputs.get(created(VueRacine.class));
-                    VueFileAttente vueFileAttente = inputs.get(created(VueFileAttente.class));
+                    VueTutoriel vueFileAttente = inputs.get(created(VueTutoriel.class));
 
                     vueRacine.afficherSousVue(vueFileAttente);
 
