@@ -6,6 +6,7 @@ import static ca.ntro.app.tasks.frontend.FrontendTasks.viewLoader;
 import ca.ntro.app.frontend.ViewLoader;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import pong.frontal.vues.VueFileAttente;
+import pong.frontal.vues.VuePartie;
 import pong.frontal.vues.VueRacine;
 
 public class CreerVues {
@@ -18,6 +19,7 @@ public class CreerVues {
 
                     creerVueRacine(subTasks);
                     creerVueFileAttente(subTasks);
+                    creerVuePartie(subTasks);
                 });
 
     }
@@ -45,6 +47,22 @@ public class CreerVues {
                     VueFileAttente vueFileAttente = viewLoader.createView();
 
                     return vueFileAttente;
+                });
+    }
+
+    private static void creerVuePartie(FrontendTasks subTasks) {
+
+        subTasks.task(create(VuePartie.class))
+
+                .waitsFor(viewLoader(VuePartie.class))
+
+                .executesAndReturnsValue(inputs -> {
+
+                    ViewLoader<VuePartie> viewLoader = inputs.get(viewLoader(VuePartie.class));
+
+                    VuePartie vuePartie = viewLoader.createView();
+
+                    return vuePartie;
                 });
     }
 }

@@ -15,7 +15,8 @@
             </image>
         </ImageView>
 
-        <Button 
+        <Button
+            fx:id="boutonDebuterPartie"  
             text="%debuterPartie"
             styleClass="gros-bouton"
             id="bouton-debuter-partie">

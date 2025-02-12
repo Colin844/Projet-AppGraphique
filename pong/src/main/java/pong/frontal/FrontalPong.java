@@ -6,9 +6,13 @@ import ca.ntro.app.frontend.FrontendFx;
 import ca.ntro.app.frontend.ViewRegistrarFx;
 import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import pong.frontal.evenements.EvtAfficherFileAttente;
+import pong.frontal.evenements.EvtAfficherPartie;
 import pong.frontal.taches.CreerVues;
+import pong.frontal.taches.Navigation;
 import pong.frontal.taches.PremierAffichage;
 import pong.frontal.vues.VueFileAttente;
+import pong.frontal.vues.VuePartie;
 import pong.frontal.vues.VueRacine;
 
 public class FrontalPong implements FrontendFx {
@@ -16,6 +20,9 @@ public class FrontalPong implements FrontendFx {
     @Override
     public void registerEvents(EventRegistrar registrar) {
 
+        registrar.registerEvent(EvtAfficherFileAttente.class);
+
+        registrar.registerEvent(EvtAfficherPartie.class);
     }
 
     @Override
@@ -28,6 +35,7 @@ public class FrontalPong implements FrontendFx {
         registrar.registerDefaultLocale(Ntro.buildLocale("fr"));
         registrar.registerTranslations(Ntro.buildLocale("fr"), "/traductions/fr.properties");
         registrar.registerTranslations(Ntro.buildLocale("en"), "/traductions/en.properties");
+        registrar.registerView(VuePartie.class, "/vues/partie.fxml");
     }
 
     @Override
@@ -40,6 +48,7 @@ public class FrontalPong implements FrontendFx {
 
         CreerVues.creerTaches(tasks);
         PremierAffichage.creerTaches(tasks);
+        Navigation.creerTaches(tasks);
     }
 
 }
