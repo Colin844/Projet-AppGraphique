@@ -71,9 +71,9 @@ public class PremierAffichage {
                 .executes(inputs -> {
 
                     VueRacine vueRacine = inputs.get(created(VueRacine.class));
-                    VueTutoriel vueFileAttente = inputs.get(created(VueTutoriel.class));
+                    VueTutoriel vueTutoriel = inputs.get(created(VueTutoriel.class));
 
-                    vueRacine.afficherSousVue(vueFileAttente);
+                    vueRacine.afficherSousVue(vueTutoriel);
 
                 });
     }

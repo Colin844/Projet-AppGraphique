@@ -1,4 +1,4 @@
-package puissance_quatre.frontal;
+package puissance_quatre.frontal.taches;
 
 import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
@@ -18,7 +18,7 @@ public class CreerVues {
 
                     creerVueRacine(subTasks);
 
-                    creerVueFileAttente(subTasks);
+                    creerVueTutoriel(subTasks);
 
                 });
     }
@@ -39,7 +39,7 @@ public class CreerVues {
                 });
     }
 
-    private static void creerVueFileAttente(FrontendTasks subTasks) {
+    private static void creerVueTutoriel(FrontendTasks subTasks) {
 
         subTasks.task(create(VueTutoriel.class))
 
@@ -49,9 +49,9 @@ public class CreerVues {
 
                     ViewLoader<VueTutoriel> viewLoader = inputs.get(viewLoader(VueTutoriel.class));
 
-                    VueTutoriel vueFileAttente = viewLoader.createView();
+                    VueTutoriel vueTutoriel = viewLoader.createView();
 
-                    return vueFileAttente;
+                    return vueTutoriel;
                 });
 
     }

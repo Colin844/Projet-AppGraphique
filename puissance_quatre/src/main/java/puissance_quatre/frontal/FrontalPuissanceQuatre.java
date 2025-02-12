@@ -6,6 +6,7 @@ import ca.ntro.app.frontend.FrontendFx;
 import ca.ntro.app.frontend.ViewRegistrarFx;
 import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import puissance_quatre.frontal.taches.CreerVues;
 import puissance_quatre.frontal.taches.PremierAffichage;
 import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.vues.VueRacine;

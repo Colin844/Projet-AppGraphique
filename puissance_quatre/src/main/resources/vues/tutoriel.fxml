@@ -4,11 +4,12 @@
     <?import javafx.scene.control.* ?>
     <?import javafx.scene.image.* ?>
 
-<HBox>
-    <VBox xmlns:fx="http://javafx.com/fxml"
-        fx:controller="puissance_quatre.frontal.vues.VueTutoriel" 
+<HBox xmlns:fx="http://javafx.com/fxml" 
+        fx:controller="puissance_quatre.frontal.vues.VueTutoriel" >
+
+    <VBox 
         styleClass="conteneur"
-        id="vue-file-attente">
+        id="vue-tutoriel">
 
         <ImageView>    
             <image>
