@@ -1,0 +1,9 @@
+{
+  "_C": "SessionPong",
+  "vueCourante": "VuePartie",
+  "sessionId": "alice",
+  "modelSelections": {
+    "_C": "SelectionsByModel",
+    "selections": {}
+  }
+}

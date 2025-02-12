@@ -41,6 +41,7 @@ public class FrontalPong implements FrontendFx {
     @Override
     public void registerSessionClass(SessionRegistrar registrar) {
 
+        registrar.registerSessionClass(SessionPong.class);
     }
 
     @Override

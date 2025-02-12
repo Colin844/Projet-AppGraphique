@@ -4,7 +4,9 @@ import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
 import ca.ntro.app.services.Window;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import pong.frontal.SessionPong;
 import pong.frontal.vues.VueFileAttente;
+import pong.frontal.vues.VuePartie;
 import pong.frontal.vues.VueRacine;
 
 public class PremierAffichage {
@@ -49,12 +51,15 @@ public class PremierAffichage {
 
                 .waitsFor(created(VueFileAttente.class))
 
+                .waitsFor(created(VuePartie.class))
+
+                .waitsFor(session(SessionPong.class))
+
                 .executes(inputs -> {
 
-                    VueRacine vueRacine = inputs.get(created(VueRacine.class));
-                    VueFileAttente vueFileAttente = inputs.get(created(VueFileAttente.class));
+                    SessionPong session = inputs.get(session(SessionPong.class));
 
-                    vueRacine.afficherSousVue(vueFileAttente);
+                    session.envoyerEvtPourAfficherVueCourante();
 
                 });
     }

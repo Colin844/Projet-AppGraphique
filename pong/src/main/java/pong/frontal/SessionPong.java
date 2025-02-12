@@ -1,0 +1,38 @@
+package pong.frontal;
+
+import ca.ntro.app.Ntro;
+import ca.ntro.app.session.Session;
+import pong.frontal.evenements.EvtAfficherFileAttente;
+import pong.frontal.evenements.EvtAfficherPartie;
+import pong.frontal.vues.VueFileAttente;
+import pong.frontal.vues.VuePartie;
+
+public class SessionPong extends Session<SessionPong> {
+
+    private Class<?> vueCourante = VueFileAttente.class;
+
+    public SessionPong() {
+        super();
+    }
+
+    public SessionPong memoriserVueCourante(Class<?> vueCourante) {
+
+        this.vueCourante = vueCourante;
+
+        return this;
+    }
+
+    public void envoyerEvtPourAfficherVueCourante() {
+
+        if (vueCourante.equals(VuePartie.class)) {
+
+            Ntro.newEvent(EvtAfficherPartie.class)
+                    .trigger();
+
+        } else {
+
+            Ntro.newEvent(EvtAfficherFileAttente.class)
+                    .trigger();
+        }
+    }
+}
