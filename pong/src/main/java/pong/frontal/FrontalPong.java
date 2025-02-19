@@ -8,6 +8,7 @@ import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import pong.frontal.evenements.EvtAfficherFileAttente;
 import pong.frontal.evenements.EvtAfficherPartie;
+import pong.frontal.taches.AfficherFileAttente;
 import pong.frontal.taches.CreerVues;
 import pong.frontal.taches.Navigation;
 import pong.frontal.taches.PremierAffichage;
@@ -50,6 +51,7 @@ public class FrontalPong implements FrontendFx {
         CreerVues.creerTaches(tasks);
         PremierAffichage.creerTaches(tasks);
         Navigation.creerTaches(tasks);
+        AfficherFileAttente.creerTaches(tasks);
     }
 
 }

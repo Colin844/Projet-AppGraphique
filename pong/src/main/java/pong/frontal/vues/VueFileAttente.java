@@ -9,12 +9,22 @@ import pong.frontal.evenements.EvtAfficherPartie;
 public class VueFileAttente extends ViewFx {
 
     @FXML
+    private Button boutonSInscrire;
+
+    @FXML
     private Button boutonDebuterPartie;
+
+    @FXML
+    private javafx.scene.control.Label labelRendezVous;
 
     @Override
     public void initialize() {
 
+        Ntro.assertNotNull(boutonSInscrire);
         Ntro.assertNotNull(boutonDebuterPartie);
+        Ntro.assertNotNull(labelRendezVous);
+
+        labelRendezVous.setText("TEST\n\nTEST\n\nTEST\n\nTEST");
 
         installerEvtAfficherPartie();
     }

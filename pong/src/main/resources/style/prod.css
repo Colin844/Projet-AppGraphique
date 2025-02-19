@@ -7,7 +7,10 @@
   -fx-border-color: darkblue;
   -fx-alignment: center;
 }
-
+.conteneur {
+  -fx-border-width: 0.8em;
+  -fx-alignment: center;
+}
 .gros-bouton {
   -fx-padding: 0.6em 1.15em 1.15em 1.15em;
   -fx-background-insets: 0, 0 0 0.4em 0, 0 0 0.45em 0, 0 0 0.5em 0;
