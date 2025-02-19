@@ -3,6 +3,10 @@
   -fx-alignment: center;
 }
 
+#vue-accueil {
+  -fx-border-color: darkgreen;
+}
+
 #vue-racine {
   -fx-border-color: darkred;
 }

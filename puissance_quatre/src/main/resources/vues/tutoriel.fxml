@@ -18,9 +18,10 @@
         </ImageView>
 
         <Button 
+            fx:id="boutonRetourAccueil" 
             text="%retourAccueil"
             styleClass="gros-bouton"
-            id="bouton-debuter-partie">
+            id="bouton-retour-accueil">
         </Button>
 
     </VBox>

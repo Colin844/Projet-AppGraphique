@@ -6,15 +6,23 @@ import ca.ntro.app.frontend.FrontendFx;
 import ca.ntro.app.frontend.ViewRegistrarFx;
 import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import puissance_quatre.frontal.evenements.EvtRetourAccueil;
+import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
 import puissance_quatre.frontal.taches.CreerVues;
+import puissance_quatre.frontal.taches.Navigation;
 import puissance_quatre.frontal.taches.PremierAffichage;
 import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueRacine;
 
 public class FrontalPuissanceQuatre implements FrontendFx {
 
     @Override
     public void registerEvents(EventRegistrar registrar) {
+
+        registrar.registerEvent(EvtLancerTutoriel.class);
+
+        registrar.registerEvent(EvtRetourAccueil.class);
 
     }
 
@@ -29,11 +37,16 @@ public class FrontalPuissanceQuatre implements FrontendFx {
         registrar.registerStylesheet("/style/prod.css");
 
         registrar.registerDefaultLocale(Ntro.buildLocale("fr"));
+
         registrar.registerTranslations(Ntro.buildLocale("fr"), "traductions/fr.properties");
+
         registrar.registerTranslations(Ntro.buildLocale("en"), "traductions/en.properties");
+
+        registrar.registerView(VueAccueil.class, "/vues/accueil.fxml");
     }
 
     @Override
+
     public void registerSessionClass(SessionRegistrar registrar) {
 
     }
@@ -42,7 +55,11 @@ public class FrontalPuissanceQuatre implements FrontendFx {
     public void createTasks(FrontendTasks tasks) {
 
         CreerVues.creerTaches(tasks);
+
         PremierAffichage.creerTaches(tasks);
+
+        Navigation.creerTaches(tasks);
+
     }
 
 }

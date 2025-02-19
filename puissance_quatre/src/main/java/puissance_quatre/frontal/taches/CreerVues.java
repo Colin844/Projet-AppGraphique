@@ -5,6 +5,7 @@ import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 import ca.ntro.app.frontend.ViewLoader;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueRacine;
 
 public class CreerVues {
@@ -19,6 +20,8 @@ public class CreerVues {
                     creerVueRacine(subTasks);
 
                     creerVueTutoriel(subTasks);
+
+                    creerVueAccueil(subTasks);
 
                 });
     }
@@ -54,5 +57,21 @@ public class CreerVues {
                     return vueTutoriel;
                 });
 
+    }
+
+    private static void creerVueAccueil(FrontendTasks subTasks) {
+
+        subTasks.task(create(VueAccueil.class))
+
+                .waitsFor(viewLoader(VueAccueil.class))
+
+                .executesAndReturnsValue(inputs -> {
+
+                    ViewLoader<VueAccueil> viewLoader = inputs.get(viewLoader(VueAccueil.class));
+
+                    VueAccueil vueAccueil = viewLoader.createView();
+
+                    return vueAccueil;
+                });
     }
 }
