@@ -4,6 +4,8 @@ import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.frontal.SessionPuissanceQuatre;
+import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueRacine;
 import ca.ntro.app.services.Window;
 
@@ -68,12 +70,15 @@ public class PremierAffichage {
 
                 .waitsFor(created(VueTutoriel.class))
 
+                .waitsFor(created(VueAccueil.class))
+
+                .waitsFor(session(SessionPuissanceQuatre.class))
+
                 .executes(inputs -> {
 
-                    VueRacine vueRacine = inputs.get(created(VueRacine.class));
-                    VueTutoriel vueTutoriel = inputs.get(created(VueTutoriel.class));
+                    SessionPuissanceQuatre session = inputs.get(session(SessionPuissanceQuatre.class));
 
-                    vueRacine.afficherSousVue(vueTutoriel);
+                    session.envoyerEvtPourAfficherVueCourante();
 
                 });
     }

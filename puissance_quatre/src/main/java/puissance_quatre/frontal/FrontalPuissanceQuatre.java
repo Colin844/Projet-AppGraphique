@@ -49,6 +49,8 @@ public class FrontalPuissanceQuatre implements FrontendFx {
 
     public void registerSessionClass(SessionRegistrar registrar) {
 
+        registrar.registerSessionClass(SessionPuissanceQuatre.class);
+
     }
 
     @Override

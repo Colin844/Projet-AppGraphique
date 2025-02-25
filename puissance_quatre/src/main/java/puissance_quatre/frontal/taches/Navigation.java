@@ -3,7 +3,9 @@ package puissance_quatre.frontal.taches;
 import static ca.ntro.app.tasks.frontend.FrontendTasks.created;
 import static ca.ntro.app.tasks.frontend.FrontendTasks.event;
 
+import ca.ntro.app.Ntro;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import puissance_quatre.frontal.SessionPuissanceQuatre;
 import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
 import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 import puissance_quatre.frontal.vues.VueAccueil;
@@ -39,13 +41,16 @@ public class Navigation {
 
                 .executes(inputs -> {
 
+                    SessionPuissanceQuatre session = Ntro.session();
+
                     VueRacine vueRacine = inputs.get(created(VueRacine.class));
 
                     VueAccueil vueAccueil = inputs.get(created(VueAccueil.class));
 
                     EvtRetourAccueil evtRetourAccueil = inputs.get(event(EvtRetourAccueil.class));
 
-                    evtRetourAccueil.appliquerA(vueRacine, vueAccueil);
+                    evtRetourAccueil.appliquerA(vueRacine, vueAccueil)
+                            .appliquerA(session);
 
                 });
     }
@@ -62,13 +67,16 @@ public class Navigation {
 
                 .executes(inputs -> {
 
+                    SessionPuissanceQuatre session = Ntro.session();
+
                     VueRacine vueRacine = inputs.get(created(VueRacine.class));
 
                     VueTutoriel vueTutoriel = inputs.get(created(VueTutoriel.class));
 
                     EvtLancerTutoriel evtLancerTutoriel = inputs.get(event(EvtLancerTutoriel.class));
 
-                    evtLancerTutoriel.appliquerA(vueRacine, vueTutoriel);
+                    evtLancerTutoriel.appliquerA(vueRacine, vueTutoriel)
+                            .appliquerA(session);
 
                 });
     }
