@@ -24,6 +24,13 @@
             id="bouton-retour-accueil">
         </Button>
 
+        <Button 
+            fx:id="boutonProchaineEtape" 
+            text="%prochaineEtape"
+            styleClass="gros-bouton"
+            id="bouton-retour-accueil">
+        </Button>
+
     </VBox>
     <VBox>
         <Button text="test"></Button>

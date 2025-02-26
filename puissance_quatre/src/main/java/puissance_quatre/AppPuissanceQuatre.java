@@ -5,9 +5,10 @@ import ca.ntro.app.backend.BackendRegistrar;
 import ca.ntro.app.frontend.FrontendRegistrarFx;
 import ca.ntro.app.messages.MessageRegistrar;
 import ca.ntro.app.models.ModelRegistrar;
+import puissance_quatre.commun.messages.MsgProchaineEtape;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
-import puissance_quatre.commun.valeurs.EtapeActuelle;
 import puissance_quatre.commun.valeurs.Etapes;
+import puissance_quatre.dorsal.DorsalPuissanceQuatre;
 import puissance_quatre.frontal.FrontalPuissanceQuatre;
 
 public class AppPuissanceQuatre implements NtroAppFx {
@@ -30,15 +31,19 @@ public class AppPuissanceQuatre implements NtroAppFx {
 
         registrar.registerValue(Etapes.class);
 
-        registrar.registerValue(EtapeActuelle.class);
-
     }
 
     @Override
     public void registerMessages(MessageRegistrar registrar) {
+
+        registrar.registerMessage(MsgProchaineEtape.class);
+
     }
 
     @Override
     public void registerBackend(BackendRegistrar registrar) {
+
+        registrar.registerBackend(DorsalPuissanceQuatre.class);
+
     }
 }

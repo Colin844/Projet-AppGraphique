@@ -2,6 +2,7 @@ package puissance_quatre.frontal;
 
 import ca.ntro.app.Ntro;
 import ca.ntro.app.session.Session;
+import puissance_quatre.commun.messages.MsgProchaineEtape;
 import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
 import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 import puissance_quatre.frontal.vues.VueAccueil;
@@ -33,5 +34,12 @@ public class SessionPuissanceQuatre extends Session<SessionPuissanceQuatre> {
             Ntro.newEvent(EvtLancerTutoriel.class).trigger();
 
         }
+    }
+
+    public void envoyerMsgProchaineEtape() {
+
+        Ntro.newMessage(MsgProchaineEtape.class)
+                .setPremierEtape(1 + Ntro.random().nextInt(5))
+                .send();
     }
 }

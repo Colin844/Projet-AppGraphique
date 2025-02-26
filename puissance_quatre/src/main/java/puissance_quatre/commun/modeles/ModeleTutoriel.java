@@ -16,4 +16,24 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
     }
 
     private List<Etapes> nombreEtapes = new ArrayList<>();
+
+    private Etapes etapeActuelle;
+
+    public void creerEtape(String nomEtape) {
+        nombreEtapes.add(new Etapes(nomEtape));
+
+    }
+
+    public void changerEtapeCourante(int indiceEtapeCourante) {
+
+        // tester indice avant de faire ça
+        this.etapeActuelle = nombreEtapes.get(indiceEtapeCourante);
+
+    }
+
+    public void viderEtapes() {
+        this.nombreEtapes.clear();
+        // afficher étapes dans tutoriel
+    }
+
 }
