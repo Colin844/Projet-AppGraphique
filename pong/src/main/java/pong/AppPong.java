@@ -9,6 +9,8 @@ import pong.commun.modeles.ModeleFileAttente;
 import pong.commun.valeurs.Joueur;
 import pong.commun.valeurs.RendezVous;
 import pong.commun.valeurs.RendezVousComplet;
+import pong.dorsal.DorsalPong;
+import pong.commun.message.*;
 import pong.frontal.FrontalPong;
 
 public class AppPong implements NtroAppFx {
@@ -36,8 +38,8 @@ public class AppPong implements NtroAppFx {
 
     @Override
     public void registerMessages(MessageRegistrar registrar) {
-    
-        registrar.registerMessages(MsgAjouterRendezVous.class);
+
+        registrar.registerMessage(MsgAjouterRendezVous.class);
     }
 
     @Override

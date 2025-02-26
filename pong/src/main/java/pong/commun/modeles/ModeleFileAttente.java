@@ -6,6 +6,7 @@ import java.util.List;
 import ca.ntro.app.models.Model;
 import ca.ntro.app.models.WatchJson;
 import ca.ntro.app.models.WriteObjectGraph;
+import pong.commun.valeurs.Joueur;
 import pong.commun.valeurs.RendezVous;
 
 public class ModeleFileAttente implements Model, WatchJson, WriteObjectGraph {
