@@ -10,4 +10,9 @@ public class RendezVous implements ModelValue {
     public RendezVous() {
 
     }
+
+    public RendezVous(String idRendezVous, Joueur premierJoueur) {
+        this.idRendezVous = idRendezVous;
+        this.premierJoueur = premierJoueur;
+    }
 }

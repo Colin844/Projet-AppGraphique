@@ -36,10 +36,15 @@ public class AppPong implements NtroAppFx {
 
     @Override
     public void registerMessages(MessageRegistrar registrar) {
+    
+        registrar.registerMessages(MsgAjouterRendezVous.class);
     }
 
     @Override
     public void registerBackend(BackendRegistrar registrar) {
+
+        registrar.registerBackend(DorsalPong.class);
+
     }
 
 }

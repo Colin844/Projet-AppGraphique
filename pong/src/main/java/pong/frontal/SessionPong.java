@@ -35,4 +35,10 @@ public class SessionPong extends Session<SessionPong> {
                     .trigger();
         }
     }
+    
+        public void envoyerMsgAjouterRendezVous() {
+            Ntro.newMessage(MsgAjouterRendezVous.class)
+                .setPremierJoueur(MaquetteJoueurs.joueurAleatoire(this.sessionId()))
+                .send();
+        }
 }

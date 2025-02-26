@@ -27,6 +27,8 @@ public class VueFileAttente extends ViewFx {
         labelRendezVous.setText("TEST\n\nTEST\n\nTEST\n\nTEST");
 
         installerEvtAfficherPartie();
+
+        initialiserBoutonSInscrire();
     }
 
     private void installerEvtAfficherPartie() {
@@ -36,6 +38,16 @@ public class VueFileAttente extends ViewFx {
             Ntro.newEvent(EvtAfficherPartie.class)
                     .trigger();
 
+        });
+    }
+
+    private void initialiserBoutonSInscrire() {
+
+        SessionPong session = Ntro.session();
+        
+        boutonSInscrire.setOnAction(evtFx -> {
+
+            session.envoyerMsgAjouterRendezVous();
         });
     }
 

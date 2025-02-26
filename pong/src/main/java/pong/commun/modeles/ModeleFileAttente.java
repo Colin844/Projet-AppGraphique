@@ -17,4 +17,20 @@ public class ModeleFileAttente implements Model, WatchJson, WriteObjectGraph {
     }
 
     private List<RendezVous> rendezVousDansOrdre = new ArrayList<>();
+
+    public void ajouterRendezVous(Joueur premierJoueur) {
+
+        String idRendezVous = genererIdRendezVous();
+
+        RendezVous rendezVous = new RendezVous(idRendezVous, premierJoueur);
+
+        rendezVousDansOrdre.add(rendezVous);
+    }
+
+    private String genererIdRendezVous() {
+        String idRendezVous = String.valueOf(prochainIdRendezVous);
+        prochainIdRendezVous++;
+
+        return idRendezVous;
+    }
 }
