@@ -73,9 +73,9 @@ public class VueTutoriel extends ViewFx {
     private void afficherEtapes(ModeleTutoriel modeleTutoriel) {
         List<String> affichageEtapes = new ArrayList<>();
 
-        for (Etapes etape : modeleTutoriel.getNombreEtapes()) {
+        for (Etapes etape : modeleTutoriel.getListeEtape()) {
             if (etape.equals(modeleTutoriel.getEtapeActuelle())) {
-                affichageEtapes.add("* " + etape.getNom()); // Utilise getNom()
+                affichageEtapes.add("* " + etape.getNom());
             } else {
                 affichageEtapes.add(etape.getNom());
             }

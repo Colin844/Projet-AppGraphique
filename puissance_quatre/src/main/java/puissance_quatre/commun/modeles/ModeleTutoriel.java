@@ -15,19 +15,19 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
 
     }
 
-    private List<Etapes> nombreEtapes = new ArrayList<>();
+    private List<Etapes> listeEtape = new ArrayList<>();
 
     private Etapes etapeActuelle;
 
     public void creerEtape(String nomEtape) {
-        nombreEtapes.add(new Etapes(nomEtape));
+        listeEtape.add(new Etapes(nomEtape));
 
     }
 
     public void changerEtapeCourante(int indiceEtapeCourante) {
 
-        if (indiceEtapeCourante >= 0 && indiceEtapeCourante < nombreEtapes.size()) {
-            this.etapeActuelle = nombreEtapes.get(indiceEtapeCourante);
+        if (indiceEtapeCourante >= 0 && indiceEtapeCourante < listeEtape.size()) {
+            this.etapeActuelle = listeEtape.get(indiceEtapeCourante);
         } else {
             System.out.println("Indice d'étape invalide : " + indiceEtapeCourante);
         }
@@ -35,12 +35,11 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
     }
 
     public void viderEtapes() {
-        this.nombreEtapes.clear();
-        // afficher étapes dans tutoriel
+        this.listeEtape.clear();
     }
 
-    public List<Etapes> getNombreEtapes() {
-        return nombreEtapes;
+    public List<Etapes> getListeEtape() {
+        return listeEtape;
     }
 
     public Etapes getEtapeActuelle() {
