@@ -26,8 +26,11 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
 
     public void changerEtapeCourante(int indiceEtapeCourante) {
 
-        // tester indice avant de faire ça
-        this.etapeActuelle = nombreEtapes.get(indiceEtapeCourante);
+        if (indiceEtapeCourante >= 0 && indiceEtapeCourante < nombreEtapes.size()) {
+            this.etapeActuelle = nombreEtapes.get(indiceEtapeCourante);
+        } else {
+            System.out.println("Indice d'étape invalide : " + indiceEtapeCourante);
+        }
 
     }
 
@@ -36,4 +39,11 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
         // afficher étapes dans tutoriel
     }
 
+    public List<Etapes> getNombreEtapes() {
+        return nombreEtapes;
+    }
+
+    public Etapes getEtapeActuelle() {
+        return etapeActuelle;
+    }
 }

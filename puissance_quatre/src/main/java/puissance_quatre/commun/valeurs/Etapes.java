@@ -32,4 +32,21 @@ public class Etapes implements ModelValue {
     public void setNumero(int numero) {
         this.numero = numero;
     }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public int getNombre() {
+        return nombre;
+    }
+
 }

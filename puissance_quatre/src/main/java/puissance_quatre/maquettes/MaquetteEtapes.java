@@ -11,7 +11,7 @@ public class MaquetteEtapes implements ModelValue {
 
         tutoriel.viderEtapes();
 
-        List<String> etapes = List.of("Étape 1,",
+        List<String> etapes = List.of("Étape 1",
                 "Étape 2",
                 "Étape 3",
                 "Étape 4",

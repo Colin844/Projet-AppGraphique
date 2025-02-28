@@ -31,6 +31,9 @@
             id="bouton-retour-accueil">
         </Button>
 
+        <ListView fx:id="listeEtapes" />
+        <Label fx:id="labelEtapeActuelle"/>
+
     </VBox>
     <VBox>
         <Button text="test"></Button>
