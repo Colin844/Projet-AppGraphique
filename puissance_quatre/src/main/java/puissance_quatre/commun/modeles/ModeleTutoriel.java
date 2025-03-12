@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ca.ntro.app.models.Model;
-import puissance_quatre.commun.valeurs.MaValeur;
-import puissance_quatre.frontal.vues.VueMaPage;
+import puissance_quatre.commun.valeurs.Etapes;
+import puissance_quatre.frontal.vues.VueTutoriel;
 
-public class ModeleMaPage implements Model {
-	
+public class ModeleTutoriel implements Model {
+
 	private boolean estCeVrai = false;
-	private List<MaValeur> maListe = new ArrayList<>();
+	private List<Etapes> maListe = new ArrayList<>();
 
 	public boolean getEstCeVrai() {
 		return estCeVrai;
@@ -20,30 +20,30 @@ public class ModeleMaPage implements Model {
 		this.estCeVrai = estCeVrai;
 	}
 
-	public List<MaValeur> getMaListe() {
+	public List<Etapes> getMaListe() {
 		return maListe;
 	}
 
-	public void setMaListe(List<MaValeur> maListe) {
+	public void setMaListe(List<Etapes> maListe) {
 		this.maListe = maListe;
 	}
-	
+
 	public String toString() {
 
 		StringBuilder builder = new StringBuilder();
 		int numeroValeur = 1;
-		
+
 		builder.append("Est-ce que c'est vrai?: ");
-		if(estCeVrai) {
+		if (estCeVrai) {
 			builder.append("OUI!!!");
-		}else {
+		} else {
 			builder.append("non :(");
 		}
 
 		builder.append("\n\n");
 		builder.append("Et voici les valeurs:\n\n");
 
-		for(MaValeur valeur : maListe) {
+		for (Etapes valeur : maListe) {
 
 			builder.append(numeroValeur);
 			builder.append(". ");
@@ -56,11 +56,11 @@ public class ModeleMaPage implements Model {
 		return builder.toString();
 	}
 
-	public void afficherSur(VueMaPage vueMaPage) {
+	public void afficherSur(VueTutoriel vueMaPage) {
 		vueMaPage.afficherMonModeleEnModeTexte(this.toString());
 	}
 
-	public void ajouterValeur(MaValeur valeur) {
+	public void ajouterValeur(Etapes valeur) {
 		maListe.add(valeur);
 	}
 

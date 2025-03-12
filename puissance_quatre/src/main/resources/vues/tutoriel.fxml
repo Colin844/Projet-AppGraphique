@@ -21,7 +21,7 @@
 <?import javafx.scene.control.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
-    fx:controller="puissance_quatre.frontal.vues.VueMaPage" 
+    fx:controller="puissance_quatre.frontal.vues.VueTutoriel" 
     styleClass="conteneur"
     id="vue-partie">
 
@@ -47,7 +47,7 @@
 
     <Pane styleClass="petit-espace-vertical" />
     
-    <ImageView>
+    <ImageView fitWidth="50" fitHeight="50">
 		<Image url="@/images/bidon.png" />
 	</ImageView>
 

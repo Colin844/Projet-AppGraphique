@@ -34,6 +34,9 @@ public class ModifierTutoriel {
                     MsgProchaineEtape msgProchaineEtape = inputs.get(message(MsgProchaineEtape.class));
 
                     ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
+
+                    msgProchaineEtape.appliquerA(modeleTutoriel);
+
                 });
     }
 }

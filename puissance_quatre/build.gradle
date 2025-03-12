@@ -20,19 +20,19 @@ def configCommune = {
 
 def configApp = {
    configure configCommune
-   mainClass = "puissance_quatre.AppMonProjet"
+   mainClass = "puissance_quatre.AppPuissanceQuatre"
    jvmArgs('-Dsun.java2d.opengl=true')
 }
 
 def configClient = {
    configure configCommune
-   mainClass = "puissance_quatre.ClientMonProjet"
+   mainClass = "puissance_quatre.ClientPuissanceQuatre"
    jvmArgs('-Dsun.java2d.opengl=true')
 }
 
 def configServeur = {
    configure configCommune
-   mainClass = "puissance_quatre.ServeurMonProjet"
+   mainClass = "puissance_quatre.ServeurPuissanceQuatre"
 }
 
 def configFr = {

@@ -9,9 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import puissance_quatre.commun.modeles.ModeleTutoriel;
-import puissance_quatre.commun.valeurs.Etapes;
-import puissance_quatre.frontal.SessionPuissanceQuatre;
+import puissance_quatre.commun.messages.MsgProchaineEtape;
 import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 
 public class VueTutoriel extends ViewFx {
@@ -57,31 +55,20 @@ public class VueTutoriel extends ViewFx {
 
     private void initialiserBoutonProchaineEtape() {
 
-        SessionPuissanceQuatre session = Ntro.session();
-
-        ModeleTutoriel modeleTutoriel = session.getModeleTutoriel();
-
         boutonProchaineEtape.setOnAction(evtFx -> {
 
-            session.envoyerMsgProchaineEtape();
-
-            afficherEtapes(modeleTutoriel);
+            Ntro.newMessage(MsgProchaineEtape.class)
+                    .send();
 
         });
     }
 
-    private void afficherEtapes(ModeleTutoriel modeleTutoriel) {
-        List<String> affichageEtapes = new ArrayList<>();
+    public void viderListeEtapes() {
+        listeEtapes.getItems().clear();
+    }
 
-        for (Etapes etape : modeleTutoriel.getListeEtape()) {
-            if (etape.equals(modeleTutoriel.getEtapeActuelle())) {
-                affichageEtapes.add("* " + etape.getNom());
-            } else {
-                affichageEtapes.add(etape.getNom());
-            }
-        }
-
-        listeEtapes.getItems().setAll(affichageEtapes);
+    public void ajouterEtape(String nom) {
+        listeEtapes.getItems().add(nom);
     }
 
 }

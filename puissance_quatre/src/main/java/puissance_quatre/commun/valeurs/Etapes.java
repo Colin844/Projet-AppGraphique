@@ -2,8 +2,8 @@ package puissance_quatre.commun.valeurs;
 
 import ca.ntro.app.models.ModelValue;
 
-public class MaValeur implements ModelValue {
-	
+public class Etapes implements ModelValue {
+
 	private String uneChaine = "";
 	private int unChiffre = 10;
 
@@ -22,7 +22,7 @@ public class MaValeur implements ModelValue {
 	public void setUnChiffre(int unChiffre) {
 		this.unChiffre = unChiffre;
 	}
-	
+
 	@Override
 	public String toString() {
 		return uneChaine + " (" + unChiffre + ")";

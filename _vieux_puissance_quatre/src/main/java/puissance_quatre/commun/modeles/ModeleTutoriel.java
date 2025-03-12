@@ -6,6 +6,8 @@ import ca.ntro.app.models.Model;
 import ca.ntro.app.models.WatchJson;
 import ca.ntro.app.models.WriteObjectGraph;
 import puissance_quatre.commun.valeurs.Etapes;
+import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.maquettes.MaquetteEtapes;
 
 public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
 
@@ -16,20 +18,19 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
     }
 
     private List<Etapes> listeEtape = new ArrayList<>();
-
-    private Etapes etapeActuelle;
+    private int indiceEtapeCourante = 0;
 
     public void creerEtape(String nomEtape) {
         listeEtape.add(new Etapes(nomEtape));
 
     }
 
-    public void changerEtapeCourante(int indiceEtapeCourante) {
+    public void prochaineEtape() {
 
-        if (indiceEtapeCourante >= 0 && indiceEtapeCourante < listeEtape.size()) {
-            this.etapeActuelle = listeEtape.get(indiceEtapeCourante);
+        if (this.indiceEtapeCourante < this.listeEtape.size() - 1) {
+            this.indiceEtapeCourante++;
         } else {
-            System.out.println("Indice d'étape invalide : " + indiceEtapeCourante);
+            this.indiceEtapeCourante = 0;
         }
 
     }
@@ -43,6 +44,22 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
     }
 
     public Etapes getEtapeActuelle() {
-        return etapeActuelle;
+        return listeEtape.get(indiceEtapeCourante);
+    }
+
+    public void afficherSur(VueTutoriel vue) {
+        vue.viderListeEtapes();
+        for (Etapes etape : listeEtape) {
+
+            String nom = etape.getNom();
+
+            if (etape == getEtapeActuelle()) {
+                nom = "* " + nom;
+            }
+
+            vue.ajouterEtape(nom);
+
+        }
+
     }
 }

@@ -8,6 +8,7 @@ import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
+import puissance_quatre.frontal.taches.AfficherTutoriel;
 import puissance_quatre.frontal.taches.CreerVues;
 import puissance_quatre.frontal.taches.Navigation;
 import puissance_quatre.frontal.taches.PremierAffichage;
@@ -61,6 +62,8 @@ public class FrontalPuissanceQuatre implements FrontendFx {
         PremierAffichage.creerTaches(tasks);
 
         Navigation.creerTaches(tasks);
+
+        AfficherTutoriel.creerTaches(tasks);
 
     }
 
