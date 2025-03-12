@@ -36,7 +36,6 @@
 	        "4f5.code-workspace" : true,
 	        "*.swp" : true
 		},
-		"java.compile.nullAnalysis.mode": "disabled",
-		"java.configuration.updateBuildConfiguration": "interactive"
+		"java.compile.nullAnalysis.mode": "disabled"
 	}
 }

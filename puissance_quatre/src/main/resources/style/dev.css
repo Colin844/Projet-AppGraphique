@@ -1,41 +1,49 @@
 .conteneur {
-  -fx-border-width: 0.8em;
-  -fx-alignment: center;
-}
-
-#vue-accueil {
-  -fx-border-color: darkgreen;
+    -fx-alignment: center;
+    -fx-background-color:gray;
+    -fx-border-width:10;
 }
 
 #vue-racine {
-  -fx-border-color: darkred;
+    -fx-border-color:darkred;
 }
 
-#vue-tutoriel {
-  -fx-border-color: darkblue;
+#vue-file-attente {
+    -fx-border-color:darkblue;
 }
 
+.gros-texte {
+    -fx-font-weight: bold;
+    -fx-font-size: 3em;
+}
+
+.petit-espace-vertical {
+    -fx-min-height:100;
+    -fx-max-height:100;
+    -fx-background-color:pink;
+}
+
+#une-image{
+    -fx-scale-x:0.3;
+    -fx-scale-y:0.3;
+}
+
+
+/* http://fxexperience.com/2011/12/styling-fx-buttons-with-css/ */
 .gros-bouton {
-  -fx-padding: 0.6em 1.15em 1.15em 1.15em;
-  -fx-background-insets: 0, 0 0 0.4em 0, 0 0 0.45em 0, 0 0 0.5em 0;
-  -fx-background-radius: 0.6em;
-  -fx-background-color: linear-gradient(
-      from 0% 93% to 0% 100%,
-      #a34313 0%,
-      #903b12 100%
-    ),
-    #9d4024, #d86e3a,
-    radial-gradient(center 50% 50%, radius 100%, #d86e3a, #c54e2c);
-  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.75), 0.4em, 0, 0, 0.1em);
-  -fx-font-weight: bold;
-  -fx-font-size: 1.1em;
+    -fx-background-color:
+    linear-gradient(#f0ff35, #a9ff00),
+    radial-gradient(center 50% -40%, radius 200%, #b8ee36 45%, #80c800 50%);
+    -fx-background-radius: 6, 5;
+    -fx-background-insets: 0, 1;
+    -fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.4) , 5, 0.0 , 0 , 1 );
+    -fx-text-fill: #395306;
 }
 
 .gros-bouton:pressed {
-  -fx-scale-x: 0.9;
-  -fx-scale-y: 0.9;
+    -fx-font-size: 1em;
 }
 
 .gros-bouton:hover {
-  -fx-cursor: hand;
+    -fx-cursor: hand;
 }

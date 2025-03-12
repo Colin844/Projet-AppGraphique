@@ -4,29 +4,29 @@ import ca.ntro.app.Ntro;
 import ca.ntro.app.frontend.ViewFx;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
+import puissance_quatre.frontal.evenements.EvtAfficherMaPage;
 
 public class VueAccueil extends ViewFx {
+	
 
-    @FXML
-    private Button boutonLancerTutoriel;
+	@FXML
+	private Button boutonAfficherMaPage;
 
-    @Override
-    public void initialize() {
+	@Override
+	public void initialize() {
 
-        Ntro.assertNotNull(boutonLancerTutoriel);
+		Ntro.assertNotNull(boutonAfficherMaPage);
+		
+		installerEvtAfficherMaPage();
+	}
 
-        installerEvtLancerTutoriel();
+	private void installerEvtAfficherMaPage() {
+		
+		EvtAfficherMaPage evtNtro = Ntro.newEvent(EvtAfficherMaPage.class);
 
-    }
-
-    public void installerEvtLancerTutoriel() {
-
-        boutonLancerTutoriel.setOnAction(evtFx -> {
-
-            Ntro.newEvent(EvtLancerTutoriel.class)
-                    .trigger();
-
-        });
-    }
+		boutonAfficherMaPage.setOnAction(evtFx -> {
+			
+			evtNtro.trigger();
+		});
+	}
 }
