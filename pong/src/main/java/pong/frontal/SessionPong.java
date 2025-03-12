@@ -1,46 +1,50 @@
 package pong.frontal;
 
+
 import ca.ntro.app.Ntro;
 import ca.ntro.app.session.Session;
-import pong.commun.message.MsgAjouterRendezVous;
+import pong.commun.messages.MsgAjouterRendezVous;
 import pong.frontal.evenements.EvtAfficherFileAttente;
 import pong.frontal.evenements.EvtAfficherPartie;
 import pong.frontal.vues.VueFileAttente;
 import pong.frontal.vues.VuePartie;
-import pong.maquette.MaquetteJoueurs;
+import pong.maquettes.MaquetteJoueurs;
 
 public class SessionPong extends Session<SessionPong> {
+	
+	private Class<?> vueCourante = VueFileAttente.class;
+	
+	public SessionPong() {
+		super();
+	}
 
-    private Class<?> vueCourante = VueFileAttente.class;
+	public SessionPong memoriserVueCourante(Class<?> vueCourante) {
 
-    public SessionPong() {
-        super();
-    }
+		this.vueCourante = vueCourante;
 
-    public SessionPong memoriserVueCourante(Class<?> vueCourante) {
+		return this;
+	}
+	
+	public void envoyerEvtPourAfficherVueCourante() {
 
-        this.vueCourante = vueCourante;
+	  if(vueCourante.equals(VuePartie.class)) {
+		  
+		  Ntro.newEvent(EvtAfficherPartie.class)
+			  .trigger();
 
-        return this;
-    }
+	  }else {
 
-    public void envoyerEvtPourAfficherVueCourante() {
+		  Ntro.newEvent(EvtAfficherFileAttente.class)
+			  .trigger();
 
-        if (vueCourante.equals(VuePartie.class)) {
+	  }
 
-            Ntro.newEvent(EvtAfficherPartie.class)
-                    .trigger();
+	}
 
-        } else {
+	public void envoyerMsgAjouterRendezVous() {
+		Ntro.newMessage(MsgAjouterRendezVous.class)
+		    .setPremierJoueur(MaquetteJoueurs.joueurAleatoire(this.sessionId()))
+		    .send();
+	}
 
-            Ntro.newEvent(EvtAfficherFileAttente.class)
-                    .trigger();
-        }
-    }
-
-    public void envoyerMsgAjouterRendezVous() {
-        Ntro.newMessage(MsgAjouterRendezVous.class)
-                .setPremierJoueur(MaquetteJoueurs.joueurAleatoire(this.sessionId()))
-                .send();
-    }
 }

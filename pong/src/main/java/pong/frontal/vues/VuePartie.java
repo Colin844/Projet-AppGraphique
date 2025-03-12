@@ -8,24 +8,24 @@ import pong.frontal.evenements.EvtAfficherFileAttente;
 
 public class VuePartie extends ViewFx {
 
-    @FXML
-    private Button boutonQuitterPartie;
+	@FXML
+	private Button boutonQuitterPartie;
+	
+	@Override
+	public void initialize() {
+		Ntro.assertNotNull(boutonQuitterPartie);
 
-    @Override
-    public void initialize() {
+		installerEvtQuitterPartie();
+	}
 
-        Ntro.assertNotNull(boutonQuitterPartie);
+	private void installerEvtQuitterPartie() {
+		
+		boutonQuitterPartie.setOnAction(evtFx -> {
+			
+			Ntro.newEvent(EvtAfficherFileAttente.class)
+			    .trigger();
 
-        installerEvtAfficherFileAttente();
-    }
+		});
+	}
 
-    private void installerEvtAfficherFileAttente() {
-
-        boutonQuitterPartie.setOnAction(evtFx -> {
-
-            Ntro.newEvent(EvtAfficherFileAttente.class)
-                    .trigger();
-
-        });
-    }
 }

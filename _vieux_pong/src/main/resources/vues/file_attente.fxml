@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+    <?import javafx.scene.layout.* ?>
+    <?import javafx.scene.control.* ?>
+    <?import javafx.scene.image.* ?>
+
+    <VBox xmlns:fx="http://javafx.com/fxml"
+        fx:controller="pong.frontal.vues.VueFileAttente" 
+        styleClass="conteneur"
+        id="vue-file-attente">
+
+        <!-- ajouter -->
+        <Pane styleClass="petit-espace-vertical"/>
+
+        <ImageView>    
+            <image>
+                <Image url="@/images/logo.png" />
+            </image>
+        </ImageView>
+
+        <!-- ajouter -->
+        <Pane styleClass="petit-espace-vertical"/>
+
+        <!-- ajouter -->
+        <HBox styleClass="conteneur">
+
+            <!-- ajouter -->
+            <Button 
+                fx:id="boutonSInscrire" 
+                text="%sInscrire"
+                styleClass="gros-bouton"
+                id="bouton-s-inscrire">
+            </Button>
+
+            <!-- ajouter -->
+            <Pane styleClass="petit-espace-horizontal"/>
+
+            <Button 
+                fx:id="boutonDebuterPartie" 
+                text="%debuterPartie"
+                styleClass="gros-bouton,bouton-rouge"
+                id="bouton-debuter-partie">
+            </Button>
+
+        </HBox>
+
+        <!-- ajouter -->
+        <Pane styleClass="grand-espace-vertical"/>
+
+        <!-- ajouter -->
+        <HBox styleClass="conteneur">
+
+            <!-- ajouter -->
+            <Pane styleClass="grand-espace-horizontal"/>
+
+            <!-- ajouter -->
+            <ScrollPane fitToWidth="true" styleClass="defilement">
+                <!-- ajouter -->
+                <Label fx:id="labelRendezVous" styleClass="label-rendez-vous"/>
+            </ScrollPane>
+
+            <!-- ajouter -->
+            <Pane styleClass="grand-espace-horizontal"/>
+
+        </HBox>
+
+        <!-- ajouter -->
+        <Pane styleClass="grand-espace-vertical"/>
+
+    </VBox>
+

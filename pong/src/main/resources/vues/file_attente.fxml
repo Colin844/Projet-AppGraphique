@@ -1,71 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) (2020) (Mathieu Bergeron) (mathieu.bergeron@cmontmorency.qc.ca)
+//
+// This file is part of Ntro
+//
+// This is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with aquiletour.  If not, see <https://www.gnu.org/licenses/> -->
 
-    <?import javafx.scene.layout.* ?>
-    <?import javafx.scene.control.* ?>
-    <?import javafx.scene.image.* ?>
+<?import ca.ntro.app.fx.controls.*?>
+<?import javafx.scene.layout.* ?>
+<?import javafx.scene.control.* ?>
+<?import javafx.scene.image.* ?>
 
-    <VBox xmlns:fx="http://javafx.com/fxml"
-        fx:controller="pong.frontal.vues.VueFileAttente" 
-        styleClass="conteneur"
-        id="vue-file-attente">
+<VBox xmlns:fx="http://javafx.com/fxml"
+    fx:controller="pong.frontal.vues.VueFileAttente" 
+    styleClass="conteneur"
+    id="vue-file-attente">
 
-        <!-- ajouter -->
-        <Pane styleClass="petit-espace-vertical"/>
+    <Pane styleClass="petit-espace-vertical"/>
 
-        <ImageView>    
-            <image>
-                <Image url="@/images/logo.png" />
-            </image>
-        </ImageView>
+    <ImageView>    
+        <image>
+            <Image url="@/images/logo.png" />
+        </image>
+    </ImageView>
 
-        <!-- ajouter -->
-        <Pane styleClass="petit-espace-vertical"/>
+    <Pane styleClass="petit-espace-vertical"/>
 
-        <!-- ajouter -->
-        <HBox styleClass="conteneur">
+    <HBox styleClass="conteneur">
 
-            <!-- ajouter -->
-            <Button 
-                fx:id="boutonSInscrire" 
-                text="%sInscrire"
-                styleClass="gros-bouton"
-                id="bouton-s-inscrire">
-            </Button>
+        <Button 
+            fx:id="boutonSInscrire" 
+            text="%sInscrire"
+            styleClass="gros-bouton"
+            id="bouton-s-inscrire">
+        </Button>
 
-            <!-- ajouter -->
-            <Pane styleClass="petit-espace-horizontal"/>
+        <Pane styleClass="petit-espace-horizontal"/>
 
-            <Button 
-                fx:id="boutonDebuterPartie" 
-                text="%debuterPartie"
-                styleClass="gros-bouton,bouton-rouge"
-                id="bouton-debuter-partie">
-            </Button>
+        <Button 
+            fx:id="boutonDebuterPartie" 
+            text="%debuterPartie"
+            styleClass="gros-bouton,bouton-rouge"
+            id="bouton-debuter-partie">
+        </Button>
 
-        </HBox>
+    </HBox>
 
-        <!-- ajouter -->
-        <Pane styleClass="grand-espace-vertical"/>
 
-        <!-- ajouter -->
-        <HBox styleClass="conteneur">
 
-            <!-- ajouter -->
-            <Pane styleClass="grand-espace-horizontal"/>
+    <Pane styleClass="grand-espace-vertical"/>
 
-            <!-- ajouter -->
-            <ScrollPane fitToWidth="true" styleClass="defilement">
-                <!-- ajouter -->
-                <Label fx:id="labelRendezVous" styleClass="label-rendez-vous"/>
-            </ScrollPane>
+    <HBox styleClass="conteneur">
 
-            <!-- ajouter -->
-            <Pane styleClass="grand-espace-horizontal"/>
+        <Pane styleClass="grand-espace-horizontal"/>
 
-        </HBox>
+        <ScrollPane fitToWidth="true" styleClass="defilement">
+            <Label fx:id="labelRendezVous" styleClass="label-rendez-vous"/>
+        </ScrollPane>
 
-        <!-- ajouter -->
-        <Pane styleClass="grand-espace-vertical"/>
+        <Pane styleClass="grand-espace-horizontal"/>
 
-    </VBox>
+    </HBox>
 
+    <Pane styleClass="grand-espace-vertical"/>
+
+</VBox>

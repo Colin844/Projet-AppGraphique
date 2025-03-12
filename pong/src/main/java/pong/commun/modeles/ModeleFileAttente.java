@@ -6,32 +6,54 @@ import java.util.List;
 import ca.ntro.app.models.Model;
 import ca.ntro.app.models.WatchJson;
 import ca.ntro.app.models.WriteObjectGraph;
-import pong.commun.valeurs.Joueur;
 import pong.commun.valeurs.RendezVous;
+import pong.commun.valeurs.Joueur;
+import pong.frontal.vues.VueFileAttente;
 
 public class ModeleFileAttente implements Model, WatchJson, WriteObjectGraph {
 
-    private long prochainIdRendezVous = 1;
+	private long prochainIdRendezVous = 1;
 
-    public ModeleFileAttente() {
+	private List<RendezVous> rendezVousDansOrdre = new ArrayList<>();
 
-    }
+	public ModeleFileAttente() {
+	}
+	
+	public String ajouterRendezVous(Joueur premierJoueur) {
+		String idRendezVous = genererIdRendezVous();
+		RendezVous rendezVous = new RendezVous(idRendezVous, premierJoueur);
 
-    private List<RendezVous> rendezVousDansOrdre = new ArrayList<>();
+		rendezVousDansOrdre.add(rendezVous);
+		
+		return idRendezVous;
+	}
 
-    public void ajouterRendezVous(Joueur premierJoueur) {
+	private String genererIdRendezVous() {
+		String idRendezVous = String.valueOf(prochainIdRendezVous);
+		prochainIdRendezVous++;
 
-        String idRendezVous = genererIdRendezVous();
+		return idRendezVous;
+	}
+	
+	public void afficherSur(VueFileAttente vueFileAttente) {
+		vueFileAttente.afficherRendezVousEnTexte(this.toString());
+	}
+	
+	public String toString() {
 
-        RendezVous rendezVous = new RendezVous(idRendezVous, premierJoueur);
+		StringBuilder builder = new StringBuilder();
+		int numeroRendezVous = 1;
+		
+		for(RendezVous rendezVous : rendezVousDansOrdre) {
 
-        rendezVousDansOrdre.add(rendezVous);
-    }
+			builder.append(numeroRendezVous);
+			builder.append(". ");
+			builder.append(rendezVous.toString());
+			builder.append("\n");
 
-    private String genererIdRendezVous() {
-        String idRendezVous = String.valueOf(prochainIdRendezVous);
-        prochainIdRendezVous++;
+			numeroRendezVous++;
+		}
 
-        return idRendezVous;
-    }
+		return builder.toString();
+	}
 }

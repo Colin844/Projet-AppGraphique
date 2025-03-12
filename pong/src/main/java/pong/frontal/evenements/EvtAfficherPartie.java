@@ -7,18 +7,18 @@ import pong.frontal.vues.VueRacine;
 
 public class EvtAfficherPartie extends Event {
 
-    public EvtAfficherPartie appliquerA(VueRacine vueRacine, VuePartie vuePartie) {
+	public EvtAfficherPartie appliquerA(VueRacine vueRacine, VuePartie vuePartie) {
 
-        vueRacine.afficherSousVue(vuePartie);
+		 vueRacine.afficherSousVue(vuePartie);
+		 
+		 return this;
+	}
 
-        return this;
+	public EvtAfficherPartie appliquerA(SessionPong session) {
 
-    }
+		session.memoriserVueCourante(VuePartie.class);
 
-    public EvtAfficherPartie appliquerA(SessionPong session) {
+		return this;
+	}
 
-        session.memoriserVueCourante(VuePartie.class);
-
-        return this;
-    }
 }
