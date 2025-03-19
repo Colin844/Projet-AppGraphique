@@ -45,15 +45,6 @@
             id="bouton-s-inscrire">
         </Button>
 
-        <Pane styleClass="petit-espace-horizontal"/>
-
-        <Button 
-            fx:id="boutonDebuterPartie" 
-            text="%debuterPartie"
-            styleClass="gros-bouton,bouton-rouge"
-            id="bouton-debuter-partie">
-        </Button>
-
     </HBox>
 
 
@@ -64,8 +55,9 @@
 
         <Pane styleClass="grand-espace-horizontal"/>
 
-        <ScrollPane fitToWidth="true" styleClass="defilement">
-            <Label fx:id="labelRendezVous" styleClass="label-rendez-vous"/>
+        <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true" styleClass="defilement">
+            <VBox styleClass="conteneur" fx:id="conteneurRendezVous" id="conteneur-rendez-vous">
+            </VBox>
         </ScrollPane>
 
         <Pane styleClass="grand-espace-horizontal"/>
