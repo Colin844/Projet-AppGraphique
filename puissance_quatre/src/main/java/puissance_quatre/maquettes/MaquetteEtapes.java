@@ -1,17 +1,26 @@
 package puissance_quatre.maquettes;
 
-import ca.ntro.app.Ntro;
-import puissance_quatre.commun.valeurs.Etapes;
+import java.util.List;
 
-public class MaquetteEtapes {
+import ca.ntro.app.models.ModelValue;
+import puissance_quatre.commun.modeles.ModeleTutoriel;
 
-	public static Etapes valeurBidon() {
-		Etapes valeur = new Etapes();
+public class MaquetteEtapes implements ModelValue {
 
-		valeur.setUnChiffre(Ntro.random().nextInt(20));
-		valeur.setUneChaine(Ntro.random().nextId(4));
+    public static void initialiserTutoriel(ModeleTutoriel tutoriel) {
 
-		return valeur;
-	}
+        tutoriel.viderEtapes();
 
+        List<String> etapes = List.of("Étape 1",
+                "Étape 2",
+                "Étape 3",
+                "Étape 4",
+                "Étape 5");
+
+        for (String nomEtape : etapes) {
+
+            tutoriel.creerEtape(nomEtape);
+
+        }
+    }
 }

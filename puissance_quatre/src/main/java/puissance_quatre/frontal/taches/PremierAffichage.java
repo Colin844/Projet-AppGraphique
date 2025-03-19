@@ -2,87 +2,84 @@ package puissance_quatre.frontal.taches;
 
 import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
-import ca.ntro.app.services.Window;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.SessionPuissanceQuatre;
 import puissance_quatre.frontal.vues.VueAccueil;
-import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.vues.VueRacine;
+import ca.ntro.app.services.Window;
 
 public class PremierAffichage {
 
-	public static void creerTaches(FrontendTasks tasks) {
+    public static void creerTaches(FrontendTasks tasks) {
 
-		tasks.taskGroup("PremierAffichage")
+        tasks.taskGroup("PremierAffichage")
 
-				.waitsFor("CreerVues")
+                .waitsFor("CreerVues")
 
-				.contains(subTasks -> {
+                .contains(subTasks -> {
 
-					installerVueRacine(subTasks);
+                    installerVueRacine(subTasks);
 
-					afficherFenetre(subTasks);
+                    afficherFenetre(subTasks);
 
-					choisirPremiereVue(subTasks);
+                    choisirPremiereVue(subTasks);
 
-				});
-	}
+                });
+    }
 
-	private static void installerVueRacine(FrontendTasks subTasks) {
+    private static void afficherFenetre(FrontendTasks subTasks) {
 
-		subTasks.task("installerVueRacine")
+        subTasks.task("afficherFenetre")
 
-				.waitsFor(window())
+                .waitsFor(window())
 
-				.waitsFor(created(VueRacine.class))
+                .executes(inputs -> {
 
-				.executes(inputs -> {
+                    Window window = inputs.get(window());
 
-					VueRacine vueRacine = inputs.get(created(VueRacine.class));
-					Window window = inputs.get(window());
+                    window.setTitle("Puissance Quatre");
 
-					window.installRootView(vueRacine);
-				});
-	}
+                    window.show();
+                });
+    }
 
-	private static void choisirPremiereVue(FrontendTasks subTasks) {
+    private static void installerVueRacine(FrontendTasks subTasks) {
 
-		subTasks.task("choisirPremiereVue")
+        subTasks.task("installerVueRacine")
 
-				.waitsFor(session(SessionPuissanceQuatre.class))
+                .waitsFor(window())
 
-				.waitsFor(created(VueRacine.class))
+                .waitsFor(created(VueRacine.class))
 
-				.waitsFor(created(VueTutoriel.class))
+                .executes(inputs -> {
 
-				.waitsFor(created(VueAccueil.class))
+                    VueRacine vueRacine = inputs.get(created(VueRacine.class));
+                    Window window = inputs.get(window());
 
-				.executes(inputs -> {
+                    window.installRootView(vueRacine);
+                });
 
-					SessionPuissanceQuatre session = inputs.get(session(SessionPuissanceQuatre.class));
-					VueRacine vueRacine = inputs.get(created(VueRacine.class));
-					VueTutoriel vueMaPage = inputs.get(created(VueTutoriel.class));
+    }
 
-					session.envoyerEvtPourAfficherVueCourante();
+    private static void choisirPremiereVue(FrontendTasks subTasks) {
 
-				});
-	}
+        subTasks.task("choisirPremiereVue")
 
-	private static void afficherFenetre(FrontendTasks subTasks) {
-		subTasks.task("afficherFenetre")
+                .waitsFor(created(VueRacine.class))
 
-				.waitsFor(window())
+                .waitsFor(created(VueTutoriel.class))
 
-				.executes(inputs -> {
+                .waitsFor(created(VueAccueil.class))
 
-					Window window = (Window) inputs.get(window());
+                .waitsFor(session(SessionPuissanceQuatre.class))
 
-					window.resize(1200, 800);
+                .executes(inputs -> {
 
-					window.setTitle("MonProjet");
+                    SessionPuissanceQuatre session = inputs.get(session(SessionPuissanceQuatre.class));
 
-					window.show();
+                    session.envoyerEvtPourAfficherVueCourante();
 
-				});
-	}
+                });
+    }
 }

@@ -2,55 +2,117 @@ package puissance_quatre.frontal.vues;
 
 import ca.ntro.app.Ntro;
 import ca.ntro.app.frontend.ViewFx;
+import ca.ntro.app.frontend.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.Pane;
+import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
-import puissance_quatre.frontal.evenements.EvtAfficherAccueil;
-import puissance_quatre.maquettes.MaquetteEtapes;
+import puissance_quatre.commun.valeurs.Etapes;
+import puissance_quatre.frontal.evenements.EvtRetourAccueil;
+import puissance_quatre.frontal.fragments.FragmentEtape;
 
 public class VueTutoriel extends ViewFx {
 
-	@FXML
-	private Button boutonRetourAccueil;
+    private ViewLoader<FragmentEtape> viewLoaderEtape;
 
-	@FXML
-	private Button boutonAjouterValeur;
+    public ViewLoader<FragmentEtape> getViewLoaderEtape() {
+        return viewLoaderEtape;
+    }
 
-	@FXML
-	private Label labelTexteMonModele;
+    public void setViewLoaderEtape(ViewLoader<FragmentEtape> viewLoaderEtape) {
+        this.viewLoaderEtape = viewLoaderEtape;
+    }
 
-	@Override
-	public void initialize() {
+    @FXML
+    private Button boutonRetourAccueil;
 
-		Ntro.assertNotNull(boutonRetourAccueil);
-		Ntro.assertNotNull(boutonAjouterValeur);
-		Ntro.assertNotNull(labelTexteMonModele);
+    @FXML
+    private Button boutonProchaineEtape;
 
-		installerEvtAfficherAccueil();
-		installerMsgAjouterValeur();
-	}
+    @FXML
+    private Button boutonEtapePrecedente;
 
-	private void installerMsgAjouterValeur() {
-		boutonAjouterValeur.setOnAction(evtFx -> {
-			Ntro.newMessage(MsgProchaineEtape.class)
-					.setValeur(MaquetteEtapes.valeurBidon())
-					.send();
-		});
+    @FXML
+    private Label labelEtapeActuelle;
 
-	}
+    @FXML
+    private ListView<String> listeEtapes;
 
-	private void installerEvtAfficherAccueil() {
-		boutonRetourAccueil.setOnAction(evtFx -> {
+    @FXML
+    private Pane conteneurEtape;
 
-			Ntro.newEvent(EvtAfficherAccueil.class)
-					.trigger();
+    @Override
+    public void initialize() {
 
-		});
-	}
+        Ntro.assertNotNull(boutonRetourAccueil);
 
-	public void afficherMonModeleEnModeTexte(String texteModele) {
-		labelTexteMonModele.setText(texteModele);
-	}
+        Ntro.assertNotNull(boutonProchaineEtape);
+
+        Ntro.assertNotNull(labelEtapeActuelle);
+
+        Ntro.assertNotNull(listeEtapes);
+
+        Ntro.assertNotNull(conteneurEtape);
+
+        Ntro.assertNotNull(boutonEtapePrecedente);
+
+        installerEvtRetourAccueil();
+
+        initialiserBoutonProchaineEtape();
+
+        initialiserBoutonEtapePrecedente();
+
+    }
+
+    private void installerEvtRetourAccueil() {
+
+        boutonRetourAccueil.setOnAction(evtFx -> {
+
+            Ntro.newEvent(EvtRetourAccueil.class)
+                    .trigger();
+
+        });
+    }
+
+    private void initialiserBoutonProchaineEtape() {
+
+        boutonProchaineEtape.setOnAction(evtFx -> {
+
+            Ntro.newMessage(MsgProchaineEtape.class)
+                    .send();
+
+        });
+    }
+
+    private void initialiserBoutonEtapePrecedente() {
+
+        boutonEtapePrecedente.setOnAction(evtFx -> {
+
+            Ntro.newMessage(MsgEtapePrecedente.class)
+                    .send();
+
+        });
+    }
+
+    public void viderListeEtapes() {
+        listeEtapes.getItems().clear();
+    }
+
+    public void ajouterEtape(String nom) {
+        listeEtapes.getItems().add(nom);
+    }
+
+    public void afficherEtapeActuelle(Etapes etapeActuelle) {
+
+        FragmentEtape fragment = etapeActuelle.creerFragment(viewLoaderEtape);
+
+        etapeActuelle.afficherSur(fragment);
+
+        conteneurEtape.getChildren().clear();
+        conteneurEtape.getChildren().add(fragment.rootNode());
+    }
 
 }

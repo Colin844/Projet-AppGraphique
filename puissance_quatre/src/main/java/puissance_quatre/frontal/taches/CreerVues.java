@@ -4,72 +4,81 @@ import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
 import ca.ntro.app.frontend.ViewLoader;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
-import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.frontal.fragments.FragmentEtape;
+import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueRacine;
 
 public class CreerVues {
+    public static void creerTaches(FrontendTasks tasks) {
 
-	public static void creerTaches(FrontendTasks tasks) {
+        tasks.taskGroup("CreerVues")
 
-		tasks.taskGroup("CreerVues")
+                .waitsFor("ViewLoaders")
 
-				.waitsFor("ViewLoaders")
+                .contains(subTasks -> {
 
-				.contains(subTasks -> {
+                    creerVueRacine(subTasks);
 
-					creerVueRacine(subTasks);
-					creerVueMaPage(subTasks);
-					creerVueAccueil(subTasks);
+                    creerVueTutoriel(subTasks);
 
-				});
-	}
+                    creerVueAccueil(subTasks);
 
-	private static void creerVueAccueil(FrontendTasks subTasks) {
+                });
+    }
 
-		subTasks.task(create(VueAccueil.class))
+    private static void creerVueRacine(FrontendTasks subTasks) {
 
-				.waitsFor(viewLoader(VueAccueil.class))
+        subTasks.task(create(VueRacine.class))
 
-				.executesAndReturnsValue(inputs -> {
+                .waitsFor(viewLoader(VueRacine.class))
 
-					ViewLoader<VueAccueil> viewLoader = inputs.get(viewLoader(VueAccueil.class));
+                .executesAndReturnsValue(inputs -> {
 
-					VueAccueil vueAcceuil = viewLoader.createView();
+                    ViewLoader<VueRacine> viewLoader = inputs.get(viewLoader(VueRacine.class));
 
-					return vueAcceuil;
-				});
-	}
+                    VueRacine vueRacine = viewLoader.createView();
 
-	private static void creerVueRacine(FrontendTasks subTasks) {
+                    return vueRacine;
+                });
+    }
 
-		subTasks.task(create(VueRacine.class))
+    private static void creerVueTutoriel(FrontendTasks subTasks) {
 
-				.waitsFor(viewLoader(VueRacine.class))
+        subTasks.task(create(VueTutoriel.class))
 
-				.executesAndReturnsValue(inputs -> {
+                .waitsFor(viewLoader(VueTutoriel.class))
 
-					ViewLoader<VueRacine> viewLoader = inputs.get(viewLoader(VueRacine.class));
+                .waitsFor(viewLoader(FragmentEtape.class))
 
-					VueRacine vueRacine = viewLoader.createView();
+                .executesAndReturnsValue(inputs -> {
 
-					return vueRacine;
-				});
-	}
+                    ViewLoader<VueTutoriel> viewLoader = inputs.get(viewLoader(VueTutoriel.class));
 
-	private static void creerVueMaPage(FrontendTasks subTasks) {
+                    ViewLoader<FragmentEtape> viewLoaderEtape = inputs.get(viewLoader(FragmentEtape.class));
 
-		subTasks.task(create(VueTutoriel.class))
+                    VueTutoriel vueTutoriel = viewLoader.createView();
 
-				.waitsFor(viewLoader(VueTutoriel.class))
+                    vueTutoriel.setViewLoaderEtape(viewLoaderEtape);
 
-				.executesAndReturnsValue(inputs -> {
+                    return vueTutoriel;
+                });
 
-					ViewLoader<VueTutoriel> viewLoaderMaPage = inputs.get(viewLoader(VueTutoriel.class));
+    }
 
-					VueTutoriel vueMaPage = viewLoaderMaPage.createView();
+    private static void creerVueAccueil(FrontendTasks subTasks) {
 
-					return vueMaPage;
-				});
-	}
+        subTasks.task(create(VueAccueil.class))
+
+                .waitsFor(viewLoader(VueAccueil.class))
+
+                .executesAndReturnsValue(inputs -> {
+
+                    ViewLoader<VueAccueil> viewLoader = inputs.get(viewLoader(VueAccueil.class));
+
+                    VueAccueil vueAccueil = viewLoader.createView();
+
+                    return vueAccueil;
+                });
+    }
 }

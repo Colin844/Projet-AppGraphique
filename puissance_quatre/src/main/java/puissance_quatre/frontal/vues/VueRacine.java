@@ -3,22 +3,18 @@ package puissance_quatre.frontal.vues;
 import ca.ntro.app.frontend.ViewFx;
 import javafx.scene.layout.Pane;
 
-public class VueRacine 
+public class VueRacine extends ViewFx {
 
-       extends ViewFx {
-	
+    @Override
+    public void initialize() {
 
-	@Override
-	public void initialize() {
-		
-	}
+    }
 
-	public void afficherSousVue(ViewFx sousVue) {
+    public void afficherSousVue(ViewFx sousVue) {
 
-		Pane racineSousVue = sousVue.rootNode();
-		
-		rootNode().getChildren().clear();
-		rootNode().getChildren().add(racineSousVue);
-	}
+        Pane racineSousVue = sousVue.rootNode();
 
+        rootNode().getChildren().clear();
+        rootNode().getChildren().add(racineSousVue);
+    }
 }

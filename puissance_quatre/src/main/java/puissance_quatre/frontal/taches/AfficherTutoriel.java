@@ -1,43 +1,41 @@
 package puissance_quatre.frontal.taches;
 
+import ca.ntro.app.tasks.frontend.FrontendTasks;
+import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
 import puissance_quatre.frontal.vues.VueTutoriel;
 
-import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
-
-import ca.ntro.app.modified.Modified;
-import ca.ntro.app.tasks.frontend.FrontendTasks;
-
 public class AfficherTutoriel {
 
-	public static void creerTaches(FrontendTasks tasks) {
+    public static void creerTaches(FrontendTasks tasks) {
 
-		tasks.taskGroup("AfficherMaPage")
+        tasks.taskGroup("AfficherTutoriel")
 
-				.waitsFor("afficherVueMaPage")
+                .waitsFor("afficherVueTutoriel")
 
-				.contains(subTasks -> {
+                .contains(subTasks -> {
 
-					afficherMaPage(subTasks);
+                    afficherTutoriel(subTasks);
 
-				});
-	}
+                });
 
-	private static void afficherMaPage(FrontendTasks subTasks) {
+    }
 
-		subTasks.task("afficherMaPage")
+    private static void afficherTutoriel(FrontendTasks subTasks) {
 
-				.waitsFor(created(VueTutoriel.class))
+        subTasks.task("afficherTutoriel")
 
-				.waitsFor(modified(ModeleTutoriel.class))
+                .waitsFor(created(VueTutoriel.class))
+                .waitsFor(modified(ModeleTutoriel.class))
 
-				.executes(inputs -> {
+                .executes(inputs -> {
+                    ModeleTutoriel modele = inputs.get(modified(ModeleTutoriel.class)).currentValue();
+                    VueTutoriel vue = inputs.get(created(VueTutoriel.class));
 
-					VueTutoriel vueMaPage = inputs.get(created(VueTutoriel.class));
-					Modified<ModeleTutoriel> maPage = inputs.get(modified(ModeleTutoriel.class));
+                    modele.afficherSur(vue);
 
-					maPage.currentValue().afficherSur(vueMaPage);
+                });
 
-				});
-	}
+    }
+
 }

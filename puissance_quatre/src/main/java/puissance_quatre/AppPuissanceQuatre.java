@@ -13,29 +13,37 @@ import puissance_quatre.frontal.FrontalPuissanceQuatre;
 
 public class AppPuissanceQuatre implements NtroAppFx {
 
-	public static void main(String[] args) {
-		NtroAppFx.launch(args);
-	}
+    public static void main(String[] args) {
+        NtroAppFx.launch(args);
+    }
 
-	@Override
-	public void registerFrontend(FrontendRegistrarFx registrar) {
-		registrar.registerFrontend(FrontalPuissanceQuatre.class);
-	}
+    @Override
+    public void registerFrontend(FrontendRegistrarFx registrar) {
 
-	@Override
-	public void registerMessages(MessageRegistrar registrar) {
-		registrar.registerMessage(MsgProchaineEtape.class);
-	}
+        registrar.registerFrontend(FrontalPuissanceQuatre.class);
 
-	@Override
-	public void registerModels(ModelRegistrar registrar) {
-		registrar.registerModel(ModeleTutoriel.class);
-		registrar.registerValue(Etapes.class);
-	}
+    }
 
-	@Override
-	public void registerBackend(BackendRegistrar registrar) {
-		registrar.registerBackend(DorsalPuissanceQuatre.class);
-	}
+    @Override
+    public void registerModels(ModelRegistrar registrar) {
 
+        registrar.registerModel(ModeleTutoriel.class);
+
+        registrar.registerValue(Etapes.class);
+
+    }
+
+    @Override
+    public void registerMessages(MessageRegistrar registrar) {
+
+        registrar.registerMessage(MsgProchaineEtape.class);
+
+    }
+
+    @Override
+    public void registerBackend(BackendRegistrar registrar) {
+
+        registrar.registerBackend(DorsalPuissanceQuatre.class);
+
+    }
 }

@@ -1,65 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright (C) (2020) (Mathieu Bergeron) (mathieu.bergeron@cmontmorency.qc.ca)
-//
-// This file is part of Ntro
-//
-// This is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with aquiletour.  If not, see <https://www.gnu.org/licenses/> -->
 
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.control.*?>
+    <?import javafx.scene.layout.* ?>
+    <?import javafx.scene.control.* ?>
+    <?import javafx.scene.image.* ?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-    fx:controller="puissance_quatre.frontal.vues.VueTutoriel" 
-    styleClass="conteneur"
-    id="vue-partie">
+<HBox xmlns:fx="http://javafx.com/fxml" 
+        fx:controller="puissance_quatre.frontal.vues.VueTutoriel" 
+        >
 
-    <Label
-        styleClass="gros-texte"
-        text="%maPage">
-    </Label>
+    <VBox HBox.hgrow="ALWAYS"
+    maxWidth="600"
+        styleClass="conteneur"
+        id="vue-tutoriel">
 
+        <ImageView>    
+            <image>
+                <Image url="@/images/logo_puissance_quatre.png" />
+            </image>
+        </ImageView>
 
-    <Pane styleClass="espace-vertical" />
+        <Button 
+            fx:id="boutonRetourAccueil" 
+            text="%retourAccueil"
+            styleClass="gros-bouton"
+            id="bouton-retour-accueil">
+        </Button>
 
-    <Button 
-        fx:id="boutonAjouterValeur" 
-        text="%ajouterValeur"
-        styleClass="gros-bouton,bouton-vert"
-        id="bouton-ajouter-valeur">
-    </Button>
+        <ListView fx:id="listeEtapes" />
+        <Label fx:id="labelEtapeActuelle"/>
 
+        <Button 
+            fx:id="boutonProchaineEtape" 
+            text="%prochaineEtape"
+            styleClass="gros-bouton"
+            id="bouton-prochaine-etape">
+        </Button>
 
-    <Pane styleClass="petit-espace-vertical" />
+        <Button 
+            fx:id="boutonEtapePrecedente" 
+            text="%etapePrecedente"
+            styleClass="gros-bouton"
+            id="bouton-etape-precedente">
+        </Button>
 
-	<Label fx:id="labelTexteMonModele" styleClass="gros-texte"/>
+    </VBox>
+    <VBox HBox.hgrow="ALWAYS">
+        <HBox>
+            <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true" styleClass="defilement">
+                <VBox styleClass="conteneur" fx:id="conteneurEtape" id="conteneur-etape">
 
-    <Pane styleClass="petit-espace-vertical" />
-    
-    <ImageView fitWidth="50" fitHeight="50">
-		<Image url="@/images/bidon.png" />
-	</ImageView>
-
-    <Pane styleClass="petit-espace-vertical" />
-
-    <Button 
-        fx:id="boutonRetourAccueil" 
-        text="%retourAccueil"
-        styleClass="gros-bouton,bouton-vert"
-        id="bouton-quitter-ma-page">
-    </Button>
-
-    <Pane styleClass="petit-espace-vertical" />
-
-</VBox>
+                </VBox>
+            </ScrollPane>
+        </HBox>
+    </VBox>
+</HBox>

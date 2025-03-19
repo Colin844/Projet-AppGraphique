@@ -3,39 +3,62 @@ package puissance_quatre.dorsal.taches;
 import static ca.ntro.app.tasks.backend.BackendTasks.*;
 
 import ca.ntro.app.tasks.backend.BackendTasks;
+import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
 
 public class ModifierTutoriel {
 
-	public static void creerTaches(BackendTasks tasks) {
+    public static void creerTaches(BackendTasks tasks) {
 
-		tasks.taskGroup("ModifierMonModele")
+        tasks.taskGroup("ModifierTutoriel")
 
-				.waitsFor(model(ModeleTutoriel.class))
+                .waitsFor(model(ModeleTutoriel.class))
 
-				.contains(subTasks -> {
+                .contains(subtasks -> {
 
-					ajouterValeurBidon(subTasks);
+                    prochaineEtape(subtasks);
 
-				});
-	}
+                    etapePrecedente(subtasks);
 
-	private static void ajouterValeurBidon(BackendTasks subTasks) {
-		subTasks.task("ajouterValeurBidon")
+                });
+    }
 
-				.waitsFor(model(ModeleTutoriel.class))
+    private static void prochaineEtape(BackendTasks subTasks) {
 
-				.waitsFor(message(MsgProchaineEtape.class))
+        subTasks.task("prochaineEtape")
 
-				.executes(inputs -> {
+                .waitsFor(model(ModeleTutoriel.class))
 
-					ModeleTutoriel modeleMaPage = inputs.get(model(ModeleTutoriel.class));
-					MsgProchaineEtape msgAjouterValeurBidon = inputs.get(message(MsgProchaineEtape.class));
+                .waitsFor(message(MsgProchaineEtape.class))
 
-					msgAjouterValeurBidon.ajouterA(modeleMaPage);
+                .executes(inputs -> {
 
-				});
-	}
+                    MsgProchaineEtape msgProchaineEtape = inputs.get(message(MsgProchaineEtape.class));
 
+                    ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
+
+                    msgProchaineEtape.appliquerA(modeleTutoriel);
+
+                });
+    }
+
+    private static void etapePrecedente(BackendTasks subTasks) {
+
+        subTasks.task("etapePrecedente")
+
+                .waitsFor(model(ModeleTutoriel.class))
+
+                .waitsFor(message(MsgEtapePrecedente.class))
+
+                .executes(inputs -> {
+
+                    MsgEtapePrecedente msgEtapePrecedente = inputs.get(message(MsgEtapePrecedente.class));
+
+                    ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
+
+                    msgEtapePrecedente.appliquerA(modeleTutoriel);
+
+                });
+    }
 }

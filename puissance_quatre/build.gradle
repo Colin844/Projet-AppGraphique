@@ -26,13 +26,13 @@ def configApp = {
 
 def configClient = {
    configure configCommune
-   mainClass = "puissance_quatre.ClientPuissanceQuatre"
+   mainClass = "puissance_quatre.ClientMonProjet"
    jvmArgs('-Dsun.java2d.opengl=true')
 }
 
 def configServeur = {
    configure configCommune
-   mainClass = "puissance_quatre.ServeurPuissanceQuatre"
+   mainClass = "puissance_quatre.ServeurMonProjet"
 }
 
 def configFr = {
@@ -58,4 +58,56 @@ def configBob = {
 def configCharlie = {
    args("session=charlie")
    configure configFr
+}
+
+task(puissance_quatre, dependsOn: 'classes', type: JavaExec) {
+   configure configApp
+}
+
+task(puissance_quatreFr, dependsOn: 'classes', type: JavaExec) {
+   configure configApp
+   configure configFr
+}
+
+task(puissance_quatreEn, dependsOn: 'classes', type: JavaExec) {
+   configure configApp
+   configure configEn
+}
+
+task(alice, dependsOn: 'classes', type: JavaExec) {
+   configure configApp
+   configure configAlice
+}
+
+task(bob, dependsOn: 'classes', type: JavaExec) {
+   configure configApp
+   configure configBob
+}
+
+task(charlie, dependsOn: 'classes', type: JavaExec) {
+   configure configApp
+   configure configCharlie
+}
+
+task(serveur, dependsOn: 'classes', type: JavaExec) {
+   configure configServeur
+}
+
+task(client, dependsOn: 'classes', type: JavaExec) {
+   configure configClient
+}
+
+task(clientAlice, dependsOn: 'classes', type: JavaExec) {
+   configure configClient
+   configure configAlice
+}
+
+task(clientBob, dependsOn: 'classes', type: JavaExec) {
+   configure configClient
+   configure configBob
+}
+
+task(clientCharlie, dependsOn: 'classes', type: JavaExec) {
+   configure configClient
+   configure configCharlie
 }

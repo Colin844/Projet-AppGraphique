@@ -2,38 +2,42 @@ package puissance_quatre.frontal;
 
 import ca.ntro.app.Ntro;
 import ca.ntro.app.session.Session;
-import puissance_quatre.frontal.evenements.EvtAfficherAccueil;
-import puissance_quatre.frontal.evenements.EvtAfficherTutoriel;
+import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
+import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueTutoriel;
 
 public class SessionPuissanceQuatre extends Session<SessionPuissanceQuatre> {
 
-	private Class<?> vueCourante = VueTutoriel.class;
+    private Class<?> vueCourante = VueTutoriel.class;
 
-	public SessionPuissanceQuatre() {
-		super();
-	}
+    public SessionPuissanceQuatre() {
+        super();
 
-	public SessionPuissanceQuatre memoriserVueCourante(Class<?> vueCourante) {
+    }
 
-		this.vueCourante = vueCourante;
+    public SessionPuissanceQuatre memoriserVueCourante(Class<?> vueCourante) {
 
-		return this;
-	}
+        this.vueCourante = vueCourante;
 
-	public void envoyerEvtPourAfficherVueCourante() {
+        return this;
+    }
 
-		if (vueCourante.equals(VueAccueil.class)) {
+    public void envoyerEvtPourAfficherVueCourante() {
 
-			Ntro.newEvent(EvtAfficherAccueil.class)
-					.trigger();
+        if (vueCourante.equals(VueAccueil.class)) {
 
-		} else {
+            Ntro.newEvent(EvtRetourAccueil.class).trigger();
 
-			Ntro.newEvent(EvtAfficherTutoriel.class)
-					.trigger();
-		}
-	}
+        } else {
+
+            Ntro.newEvent(EvtLancerTutoriel.class).trigger();
+
+        }
+    }
+
+    public void envoyerMsgProchaineEtape() {
+
+    }
 
 }

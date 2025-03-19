@@ -2,70 +2,73 @@ package puissance_quatre.commun.modeles;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import ca.ntro.app.models.Model;
+import ca.ntro.app.models.WatchJson;
+import ca.ntro.app.models.WriteObjectGraph;
 import puissance_quatre.commun.valeurs.Etapes;
 import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.maquettes.MaquetteEtapes;
 
-public class ModeleTutoriel implements Model {
+public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
 
-	private boolean estCeVrai = false;
-	private List<Etapes> maListe = new ArrayList<>();
+    private long prochaineEtape = 1;
 
-	public boolean getEstCeVrai() {
-		return estCeVrai;
-	}
+    public ModeleTutoriel() {
 
-	public void setEstCeVrai(boolean estCeVrai) {
-		this.estCeVrai = estCeVrai;
-	}
+    }
 
-	public List<Etapes> getMaListe() {
-		return maListe;
-	}
+    private List<Etapes> listeEtape = new ArrayList<>();
+    private int indiceEtapeCourante = 0;
 
-	public void setMaListe(List<Etapes> maListe) {
-		this.maListe = maListe;
-	}
+    public void creerEtape(String nomEtape) {
+        listeEtape.add(new Etapes(nomEtape));
 
-	public String toString() {
+    }
 
-		StringBuilder builder = new StringBuilder();
-		int numeroValeur = 1;
+    public void prochaineEtape() {
 
-		builder.append("Est-ce que c'est vrai?: ");
-		if (estCeVrai) {
-			builder.append("OUI!!!");
-		} else {
-			builder.append("non :(");
-		}
+        if (this.indiceEtapeCourante < this.listeEtape.size() - 1) {
+            this.indiceEtapeCourante++;
+        } else {
+            this.indiceEtapeCourante = 0;
+        }
 
-		builder.append("\n\n");
-		builder.append("Et voici les valeurs:\n\n");
+    }
 
-		for (Etapes valeur : maListe) {
+    public void viderEtapes() {
+        this.listeEtape.clear();
+    }
 
-			builder.append(numeroValeur);
-			builder.append(". ");
-			builder.append(valeur.toString());
-			builder.append("\n");
+    public List<Etapes> getListeEtape() {
+        return listeEtape;
+    }
 
-			numeroValeur++;
-		}
+    public Etapes getEtapeActuelle() {
+        return listeEtape.get(indiceEtapeCourante);
+    }
 
-		return builder.toString();
-	}
+    public void afficherSur(VueTutoriel vue) {
+        vue.viderListeEtapes();
+        for (Etapes etape : listeEtape) {
 
-	public void afficherSur(VueTutoriel vueMaPage) {
-		vueMaPage.afficherMonModeleEnModeTexte(this.toString());
-	}
+            String nom = etape.getNom();
 
-	public void ajouterValeur(Etapes valeur) {
-		maListe.add(valeur);
-	}
+            if (etape == getEtapeActuelle()) {
+                nom = "* " + nom;
+                vue.afficherEtapeActuelle(getEtapeActuelle());
+            }
 
-	public void viderValeurs() {
-		maListe.clear();
-	}
+            vue.ajouterEtape(nom);
 
+        }
+
+    }
+
+    public void etapePrecedente() {
+        if (this.indiceEtapeCourante != 0) {
+            this.indiceEtapeCourante--;
+        } else {
+            this.indiceEtapeCourante = 4;
+        }
+    }
 }

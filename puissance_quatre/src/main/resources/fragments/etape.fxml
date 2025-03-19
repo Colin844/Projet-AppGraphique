@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+    <?import javafx.scene.layout.*?>
+    <?import javafx.scene.control.*?>
+    <?import javafx.scene.control.*?>
+
+    <VBox xmlns:fx="http://javafx.com/fxml"
+        fx:controller="puissance_quatre.frontal.fragments.FragmentEtape" 
+        styleClass="conteneur,vue-etape">
+        <HBox VBox.vgrow="ALWAYS">
+            <Pane styleClass="grand-espace-horizontal"/>
+            <HBox HBox.hgrow="ALWAYS" styleClass="conteneur,etape" fx:id="horizontalOuVertical">
+                <Button 
+                    fx:id="boutonProchaineEtape" 
+                    text="%prochaineEtape"
+                    styleClass="gros-bouton">
+                </Button>
+                <Pane minHeight="20" minWidth="20"/>
+                <Label
+                    fx:id="labelNomPremiereEtape"
+                    styleClass="gros-texte">
+                </Label>
+                <Pane minHeight="20" minWidth="20"/>
+                <Button 
+                    fx:id="boutonEtapePrecedente" 
+                    text="%etapePrecedente"
+                    styleClass="gros-bouton,bouton-rouge">
+                </Button>
+            </HBox>
+            <Pane styleClass="grand-espace-horizontal"/>
+        </HBox>
+        <Pane styleClass="petit-espace-vertical"/>
+    </VBox>

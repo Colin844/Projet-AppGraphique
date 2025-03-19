@@ -1,74 +1,83 @@
 package puissance_quatre.frontal.taches;
 
-import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
+import static ca.ntro.app.tasks.frontend.FrontendTasks.created;
+import static ca.ntro.app.tasks.frontend.FrontendTasks.event;
 
 import ca.ntro.app.Ntro;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import puissance_quatre.frontal.SessionPuissanceQuatre;
-import puissance_quatre.frontal.evenements.EvtAfficherAccueil;
-import puissance_quatre.frontal.evenements.EvtAfficherTutoriel;
+import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
+import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 import puissance_quatre.frontal.vues.VueAccueil;
-import puissance_quatre.frontal.vues.VueTutoriel;
 import puissance_quatre.frontal.vues.VueRacine;
+import puissance_quatre.frontal.vues.VueTutoriel;
 
 public class Navigation {
 
-	public static void creerTaches(FrontendTasks tasks) {
+    public static void creerTaches(FrontendTasks tasks) {
 
-		tasks.taskGroup("Navigation")
+        tasks.taskGroup("Navigation")
 
-				.waitsFor("PremierAffichage")
+                .waitsFor("PremierAffichage")
 
-				.contains(subTasks -> {
+                .contains(subTasks -> {
 
-					afficherVueMaPage(subTasks);
+                    afficherVueTutoriel(subTasks);
 
-					afficherVueAcceuil(subTasks);
+                    afficherVueAccueil(subTasks);
 
-				});
-	}
+                });
+    }
 
-	private static void afficherVueAcceuil(FrontendTasks subTasks) {
+    private static void afficherVueAccueil(FrontendTasks subTasks) {
 
-		subTasks.task("afficherVueAcceuil")
+        subTasks.task("afficherVueAccueil")
 
-				.waitsFor(created(VueRacine.class))
+                .waitsFor(created(VueRacine.class))
 
-				.waitsFor(created(VueAccueil.class))
+                .waitsFor(created(VueAccueil.class))
 
-				.waitsFor(event(EvtAfficherAccueil.class))
+                .waitsFor(event(EvtRetourAccueil.class))
 
-				.executes(inputs -> {
+                .executes(inputs -> {
 
-					SessionPuissanceQuatre session = Ntro.session();
-					VueRacine vueRacine = inputs.get(created(VueRacine.class));
-					VueAccueil vueAcceuil = inputs.get(created(VueAccueil.class));
+                    SessionPuissanceQuatre session = Ntro.session();
 
-					vueRacine.afficherSousVue(vueAcceuil);
+                    VueRacine vueRacine = inputs.get(created(VueRacine.class));
 
-					session.memoriserVueCourante(VueAccueil.class);
-				});
-	}
+                    VueAccueil vueAccueil = inputs.get(created(VueAccueil.class));
 
-	private static void afficherVueMaPage(FrontendTasks subTasks) {
+                    EvtRetourAccueil evtRetourAccueil = inputs.get(event(EvtRetourAccueil.class));
 
-		subTasks.task("afficherVueMaPage")
+                    evtRetourAccueil.appliquerA(vueRacine, vueAccueil)
+                            .appliquerA(session);
 
-				.waitsFor(created(VueRacine.class))
+                });
+    }
 
-				.waitsFor(created(VueTutoriel.class))
+    private static void afficherVueTutoriel(FrontendTasks subTasks) {
 
-				.waitsFor(event(EvtAfficherTutoriel.class))
+        subTasks.task("afficherVueTutoriel")
 
-				.executes(inputs -> {
+                .waitsFor(created(VueRacine.class))
 
-					SessionPuissanceQuatre session = Ntro.session();
-					VueRacine vueRacine = inputs.get(created(VueRacine.class));
-					VueTutoriel vueMaPage = inputs.get(created(VueTutoriel.class));
+                .waitsFor(created(VueTutoriel.class))
 
-					vueRacine.afficherSousVue(vueMaPage);
+                .waitsFor(event(EvtLancerTutoriel.class))
 
-					session.memoriserVueCourante(VueTutoriel.class);
-				});
-	}
+                .executes(inputs -> {
+
+                    SessionPuissanceQuatre session = Ntro.session();
+
+                    VueRacine vueRacine = inputs.get(created(VueRacine.class));
+
+                    VueTutoriel vueTutoriel = inputs.get(created(VueTutoriel.class));
+
+                    EvtLancerTutoriel evtLancerTutoriel = inputs.get(event(EvtLancerTutoriel.class));
+
+                    evtLancerTutoriel.appliquerA(vueRacine, vueTutoriel)
+                            .appliquerA(session);
+
+                });
+    }
 }

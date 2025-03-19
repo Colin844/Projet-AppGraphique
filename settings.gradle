@@ -2,7 +2,6 @@ rootProject.name = 'racine4f5'
 
 include 'pong'
 include 'puissance_quatre'
-include '_vieux_puissance_quatre'
 
 buildscript {
     repositories {
