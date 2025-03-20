@@ -2,7 +2,9 @@
 
     <?import javafx.scene.layout.*?>
     <?import javafx.scene.control.*?>
-    <?import javafx.scene.image.*?>
+    <?import javafx.scene.image.*?>    
+    <?import pong.frontal.controles.CanvasPartie?>
+
 
     <VBox xmlns:fx="http://javafx.com/fxml"
         fx:controller="puissance_quatre.frontal.vues.VueAccueil" 
@@ -15,11 +17,9 @@
 
             <Pane styleClass="petit-espace-horizontal"/>
 
-            <ImageView>    
-                <image>
-                    <Image url="@\images\logo_puissance_quatre.png" />
-                </image>
-            </ImageView>
+            <CanvasPartie HBox.hgrow="ALWAYS" fx:id="canvasPartie" id="canvas-partie">
+
+            </CanvasPartie>
 
             <Pane styleClass="petit-espace-horizontal"/>
 

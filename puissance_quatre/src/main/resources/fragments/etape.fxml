@@ -2,11 +2,12 @@
 
     <?import javafx.scene.layout.*?>
     <?import javafx.scene.control.*?>
-    <?import javafx.scene.control.*?>
+    <?import javafx.scene.image.*?>  
 
     <VBox xmlns:fx="http://javafx.com/fxml"
         fx:controller="puissance_quatre.frontal.fragments.FragmentEtape" 
         styleClass="conteneur,vue-etape">
+        
         <HBox VBox.vgrow="ALWAYS">
             <Pane styleClass="grand-espace-horizontal"/>
             <HBox HBox.hgrow="ALWAYS" styleClass="conteneur,etape" fx:id="horizontalOuVertical">
@@ -30,4 +31,12 @@
             <Pane styleClass="grand-espace-horizontal"/>
         </HBox>
         <Pane styleClass="petit-espace-vertical"/>
+
+        <HBox VBox.vgrow="ALWAYS" styleClass="conteneur">
+            <ImageView>    
+                <image>
+                    <Image url="@/images/logo_puissance_quatre.png" />
+                </image>
+            </ImageView>
+        </HBox>
     </VBox>

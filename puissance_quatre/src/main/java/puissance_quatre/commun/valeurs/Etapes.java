@@ -8,8 +8,7 @@ public class Etapes implements ModelValue {
 
     private String id;
     private String nom;
-    private int numero;
-    private int nombre;
+    private String valeur;
 
     public Etapes() {
 
@@ -17,10 +16,6 @@ public class Etapes implements ModelValue {
 
     public Etapes(String nomEtape) {
         this.nom = nomEtape;
-    }
-
-    public void setId(int nombre) {
-        this.nombre = nombre;
     }
 
     public void setId(String id) {
@@ -31,8 +26,8 @@ public class Etapes implements ModelValue {
         this.nom = nom;
     }
 
-    public void setNumero(int numero) {
-        this.numero = numero;
+    public void setValeur(String valeur) {
+        this.valeur = valeur;
     }
 
     public String getId() {
@@ -43,12 +38,8 @@ public class Etapes implements ModelValue {
         return nom;
     }
 
-    public int getNumero() {
-        return numero;
-    }
-
-    public int getNombre() {
-        return nombre;
+    public String getValeur() {
+        return valeur;
     }
 
     public FragmentEtape creerFragment(ViewLoader<FragmentEtape> viewLoaderEtape) {
