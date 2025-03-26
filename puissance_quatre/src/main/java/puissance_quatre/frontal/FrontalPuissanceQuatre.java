@@ -7,6 +7,7 @@ import ca.ntro.app.frontend.ViewRegistrarFx;
 import ca.ntro.app.session.SessionRegistrar;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
 import puissance_quatre.frontal.evenements.EvtRetourAccueil;
+import puissance_quatre.frontal.donnees.DonneesVueTutoriel;
 import puissance_quatre.frontal.evenements.EvtLancerTutoriel;
 import puissance_quatre.frontal.taches.AfficherTutoriel;
 import puissance_quatre.frontal.taches.CreerVues;
@@ -44,6 +45,8 @@ public class FrontalPuissanceQuatre implements FrontendFx {
         registrar.registerTranslations(Ntro.buildLocale("en"), "traductions/en.properties");
 
         registrar.registerView(VueAccueil.class, "/vues/accueil.fxml");
+
+        registrar.registerViewData(DonneesVueTutoriel.class);
     }
 
     @Override

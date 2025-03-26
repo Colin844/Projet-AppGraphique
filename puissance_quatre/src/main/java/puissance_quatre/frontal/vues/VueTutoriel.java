@@ -4,13 +4,16 @@ import ca.ntro.app.Ntro;
 import ca.ntro.app.frontend.ViewFx;
 import ca.ntro.app.frontend.ViewLoader;
 import javafx.fxml.FXML;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.Pane;
 import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
+import puissance_quatre.commun.monde2d.MondePuissanceQuatre2d;
 import puissance_quatre.commun.valeurs.Etapes;
+import puissance_quatre.frontal.controles.CanvasTutoriel;
 import puissance_quatre.frontal.evenements.EvtRetourAccueil;
 import puissance_quatre.frontal.fragments.FragmentEtape;
 
@@ -44,6 +47,9 @@ public class VueTutoriel extends ViewFx {
     @FXML
     private Pane conteneurEtape;
 
+    @FXML
+    private CanvasTutoriel canvasTutoriel;
+
     @Override
     public void initialize() {
 
@@ -58,6 +64,8 @@ public class VueTutoriel extends ViewFx {
         Ntro.assertNotNull(conteneurEtape);
 
         Ntro.assertNotNull(boutonEtapePrecedente);
+
+        Ntro.assertNotNull(canvasTutoriel);
 
         installerEvtRetourAccueil();
 
@@ -113,6 +121,18 @@ public class VueTutoriel extends ViewFx {
 
         conteneurEtape.getChildren().clear();
         conteneurEtape.getChildren().add(fragment.rootNode());
+    }
+
+    public void viderCanvas() {
+        canvasTutoriel.vider();
+    }
+
+    public void afficherImagesParSeconde(String fps) {
+        canvasTutoriel.afficherFps(fps);
+    }
+
+    public void afficherPuissanceQuatre2d(MondePuissanceQuatre2d mondePuissanceQuatre2d) {
+        mondePuissanceQuatre2d.drawOn(canvasTutoriel);
     }
 
 }

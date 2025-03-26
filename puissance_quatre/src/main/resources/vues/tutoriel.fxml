@@ -3,6 +3,7 @@
     <?import javafx.scene.layout.* ?>
     <?import javafx.scene.control.* ?>
     <?import javafx.scene.image.* ?>
+    <?import puissance_quatre.frontal.controles.CanvasTutoriel?>
 
 <HBox xmlns:fx="http://javafx.com/fxml" 
         fx:controller="puissance_quatre.frontal.vues.VueTutoriel" 
@@ -13,6 +14,10 @@
         styleClass="conteneur"
         id="vue-tutoriel">
 
+        <CanvasTutoriel VBox.vgrow="ALWAYS" fx:id="canvasTutoriel" id="canvas-tutoriel">
+        
+        </CanvasTutoriel>
+        
         <ImageView>    
             <image>
                 <Image url="@/images/logo_puissance_quatre.png" />
