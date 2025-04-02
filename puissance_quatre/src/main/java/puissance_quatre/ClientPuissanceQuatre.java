@@ -18,7 +18,7 @@ public class ClientPuissanceQuatre implements NtroClientFx {
     @Override
     public void registerFrontend(FrontendRegistrarFx registrar) {
 
-        registrar.registewrFrontend(FrontalPuissanceQuatre.class);
+        registrar.registerFrontend(FrontalPuissanceQuatre.class);
 
     }
 
