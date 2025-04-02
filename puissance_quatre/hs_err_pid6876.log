@@ -1,0 +1,235 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 266338304 bytes for G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3600), pid=6876, tid=15172
+#
+# JRE version:  (21.0.2+13) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (21.0.2+13-LTS-58, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dsun.java2d.opengl=true -Duser.dir=F:\1_stockageE\4f5_colin_leblanc\puissance_quatre -Dfile.encoding=UTF-8 -Duser.country=CA -Duser.language=en -Duser.variant puissance_quatre.ClientPuissanceQuatre session=bob language=en
+
+Host: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz, 12 cores, 15G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5438)
+Time: Thu Mar 27 10:13:32 2025 Pacifique elapsed time: 0.009063 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000211c5e29540):  JavaThread "Unknown thread" [_thread_in_vm, id=15172, stack(0x0000007013100000,0x0000007013200000) (1024K)]
+
+Stack: [0x0000007013100000,0x0000007013200000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6cade9]
+V  [jvm.dll+0x8569c1]
+V  [jvm.dll+0x858d2e]
+V  [jvm.dll+0x859413]
+V  [jvm.dll+0x280e56]
+V  [jvm.dll+0x6c74d5]
+V  [jvm.dll+0x6bbeca]
+V  [jvm.dll+0x355bca]
+V  [jvm.dll+0x35d816]
+V  [jvm.dll+0x3ae67e]
+V  [jvm.dll+0x3ae928]
+V  [jvm.dll+0x3295dc]
+V  [jvm.dll+0x32a16b]
+V  [jvm.dll+0x81efa9]
+V  [jvm.dll+0x3bba01]
+V  [jvm.dll+0x807928]
+V  [jvm.dll+0x44f50e]
+V  [jvm.dll+0x450e11]
+C  [jli.dll+0x52a3]
+C  [ucrtbase.dll+0x21bb2]
+C  [KERNEL32.DLL+0x17374]
+C  [ntdll.dll+0x4cc91]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffbf66bbb88, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x00000211c5e8cb40 WorkerThread "GC Thread#0"                     [id=21736, stack(0x0000007013200000,0x0000007013300000) (1024K)]
+  0x00000211c5e9f780 ConcurrentGCThread "G1 Main Marker"            [id=10456, stack(0x0000007013300000,0x0000007013400000) (1024K)]
+  0x00000211c5ea0090 WorkerThread "G1 Conc#0"                       [id=1944, stack(0x0000007013400000,0x0000007013500000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffbf5e2c6a7]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffbf672ce68] Heap_lock - owner thread: 0x00000211c5e29540
+
+Heap address: 0x0000000703800000, size: 4040 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 16 size 48 Howl #buckets 8 coarsen threshold 3686 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 4096
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x0000000703800000, 0x0000000800000000)
+  region size 2048K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffbf62139f9]
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.005 Loaded shared library C:\Program Files\Java\jdk-21\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff7d6a80000 - 0x00007ff7d6a90000 	C:\Program Files\Java\jdk-21\bin\java.exe
+0x00007ffc7c590000 - 0x00007ffc7c788000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ffc7a880000 - 0x00007ffc7a942000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ffc79e70000 - 0x00007ffc7a16f000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ffc79d70000 - 0x00007ffc79e70000 	C:\Windows\System32\ucrtbase.dll
+0x00007ffc09c30000 - 0x00007ffc09c49000 	C:\Program Files\Java\jdk-21\bin\jli.dll
+0x00007ffc0cc00000 - 0x00007ffc0cc1b000 	C:\Program Files\Java\jdk-21\bin\VCRUNTIME140.dll
+0x00007ffc7c3c0000 - 0x00007ffc7c46f000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ffc7bfc0000 - 0x00007ffc7c05e000 	C:\Windows\System32\msvcrt.dll
+0x00007ffc7a950000 - 0x00007ffc7a9ef000 	C:\Windows\System32\sechost.dll
+0x00007ffc7bb30000 - 0x00007ffc7bc53000 	C:\Windows\System32\RPCRT4.dll
+0x00007ffc79d40000 - 0x00007ffc79d67000 	C:\Windows\System32\bcrypt.dll
+0x00007ffc7b3b0000 - 0x00007ffc7b54d000 	C:\Windows\System32\USER32.dll
+0x00007ffc79d10000 - 0x00007ffc79d32000 	C:\Windows\System32\win32u.dll
+0x00007ffc67b70000 - 0x00007ffc67e0a000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.4355_none_60b8b9eb71f62e16\COMCTL32.dll
+0x00007ffc7c470000 - 0x00007ffc7c49b000 	C:\Windows\System32\GDI32.dll
+0x00007ffc7a370000 - 0x00007ffc7a48a000 	C:\Windows\System32\gdi32full.dll
+0x00007ffc7a170000 - 0x00007ffc7a20d000 	C:\Windows\System32\msvcp_win.dll
+0x00007ffc74a00000 - 0x00007ffc74a0a000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ffc7c230000 - 0x00007ffc7c25f000 	C:\Windows\System32\IMM32.DLL
+0x00007ffc22d00000 - 0x00007ffc22d0c000 	C:\Program Files\Java\jdk-21\bin\vcruntime140_1.dll
+0x00007ffbfcb00000 - 0x00007ffbfcb8e000 	C:\Program Files\Java\jdk-21\bin\msvcp140.dll
+0x00007ffbf5af0000 - 0x00007ffbf6807000 	C:\Program Files\Java\jdk-21\bin\server\jvm.dll
+0x00007ffc7b640000 - 0x00007ffc7b6ab000 	C:\Windows\System32\WS2_32.dll
+0x00007ffc79610000 - 0x00007ffc7965b000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ffc69b50000 - 0x00007ffc69b77000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ffc795f0000 - 0x00007ffc79602000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ffc77ad0000 - 0x00007ffc77ae2000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ffc22cf0000 - 0x00007ffc22cfa000 	C:\Program Files\Java\jdk-21\bin\jimage.dll
+0x00007ffc67ee0000 - 0x00007ffc680c4000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ffc64720000 - 0x00007ffc64754000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ffc79c30000 - 0x00007ffc79cb2000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ffc07eb0000 - 0x00007ffc07ecf000 	C:\Program Files\Java\jdk-21\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Java\jdk-21\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.4355_none_60b8b9eb71f62e16;C:\Program Files\Java\jdk-21\bin\server
+
+VM Arguments:
+jvm_args: -Dsun.java2d.opengl=true -Duser.dir=F:\1_stockageE\4f5_colin_leblanc\puissance_quatre -Dfile.encoding=UTF-8 -Duser.country=CA -Duser.language=en -Duser.variant 
+java_command: puissance_quatre.ClientPuissanceQuatre session=bob language=en
+java_class_path (initial): F:\1_stockageE\4f5_colin_leblanc\puissance_quatre\build\classes\java\main;F:\1_stockageE\4f5_colin_leblanc\puissance_quatre\build\resources\main;F:\1_stockageE\4f5_colin_leblanc\libs\ntro_core-0.2.jar;F:\1_stockageE\4f5_colin_leblanc\libs\ntro_app_fx-0.2.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.slf4j\slf4j-nop\1.7.30\55d4c73dd343efebd236abfeb367c9ef41d55063\slf4j-nop-1.7.30.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-fxml\19\abc5441a6421ceac26bb512e96351bf641ee6004\javafx-fxml-19-win.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-controls\19\1227311caf209b428591fb7d2cca27e25f06f0b4\javafx-controls-19-win.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-controls\19\9f8d4f41bff27d8ac956b21e5223eaaebb7d9413\javafx-controls-19.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-swing\19\562878eb4e5c1d5acebf1e40953c6557196e10ff\javafx-swing-19-win.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-media\19\50bd7cd35678978ec898cf5f9fcca631a106d29d\javafx-media-19-win.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-graphics\19\8e98e30310844cd501f4e03fa3415f6d897c7215\javafx-graphics-19-win.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-graphics\19\44dbcee46b9e902629bb4e0f409b3d6e10ac8e8b\javafx-graphics-19.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-base\19\430bec8a362edb04667972905a7cb34cb165d6d\javafx-base-19-win.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.openjfx\javafx-base\19\80d1a58c5345af9151f1b4b01f8eb92f86fe49ae\javafx-base-19.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\guru.nidi\graphviz-java-all-j2v8\0.18.0\58de5ada4d8587da87d3c208132f256354940c2c\graphviz-java-all-j2v8-0.18.0.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.java-websocket\Java-WebSocket\1.5.3\9c26b6a6e732a1242db576a50dc3a12e446e2717\Java-WebSocket-1.5.3.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.mongodb\bson\4.9.1\49ee664d02bd6ee138e677f1113934c24e7b42c7\bson-4.9.1.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\guru.nidi\graphviz-java\0.18.0\27e31b967207b42f8efe93ae56bcd30cb8c039fe\graphviz-java-0.18.0.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.slf4j\jcl-over-slf4j\1.7.30\cd92524ea19d27e5b94ecd251e1af729cffdfe15\jcl-over-slf4j-1.7.30.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.slf4j\jul-to-slf4j\1.7.30\d58bebff8cbf70ff52b59208586095f467656c30\jul-to-slf4j-1.7.30.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.slf4j\slf4j-api\1.7.30\b5a4b6d16ab13e34a88fae84c35cd5d68cac922c\slf4j-api-1.7.30.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\com.eclipsesource.j2v8\j2v8_macosx_x86_64\4.6.0\863d30016246f6d7356c88eaf36c3e924a2ffd3c\j2v8_macosx_x86_64-4.6.0.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\com.eclipsesource.j2v8\j2v8_linux_x86_64\4.6.0\e9714fbde87cf371071f6533824564e7499435fa\j2v8_linux_x86_64-4.6.0.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\com.eclipsesource.j2v8\j2v8_win32_x86_64\4.6.0\49e1cc812d34b6019d2cafc36c67cd599889b26b\j2v8_win32_x86_64-4.6.0.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\com.eclipsesource.j2v8\j2v8_win32_x86\4.6.0\6b3844b935145691edfb2c674371c783df0804ab\j2v8_win32_x86-4.6.0.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.webjars.npm\viz.js-for-graphviz-java\2.1.3\df2c18902a82dd03a7c2335923842e824b1e46a8\viz.js-for-graphviz-java-2.1.3.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\guru.nidi.com.kitfox\svgSalamander\1.1.3\2834461bf9d561fbf8b8531503e5718c582ae800\svgSalamander-1.1.3.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\net.arnx\nashorn-promise\0.1.1\3bae6bc4b167e0866dfb29aa9ff09ba55c6f0a52\nashorn-promise-0.1.1.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\org.apache.commons\commons-exec\1.3\8dfb9facd0830a27b1b5f29f84593f0aeee7773b\commons-exec-1.3.jar;C:\Users\user\.gradle\caches\modules-2\files-2.1\com.google.code.findbugs\jsr305\3.0.2\25ea2e8b0c338a877313bd4672d3fe056ea78f0d\jsr305-3.0.2.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 266338304                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 4236247040                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4236247040                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Environment Variables:
+PATH=C:\Users\user\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\local\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\user\bin;F:\Environnement Virtuelle\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Intel\iCLS Client;C:\Program Files\Intel\iCLS Client;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files\dotnet;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files (x86)\ATI Technologies\ATI.ACE\Core-Static;C:\Program Files\Git\cmd;C:\Program Files\nodejs;C:\Program Files\Microsoft SQL Server\150\Tools\Binn;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn;C:\Program Files\MySQL\MySQL Shell 8.0\bin;C:\Users\user\AppData\Local\Microsoft\WindowsApps;F:\Microsoft VS Code\bin;C:\Users\user\.dotnet\tools;C:\Users\user\AppData\Roaming\npm;C:\Program Files\Git\usr\bin\vendor_perl;C:\Program Files\Git\usr\bin\core_perl
+USERNAME=user
+SHELL=C:\Program Files\Git\usr\bin\bash.exe
+DISPLAY=needs-to-be-defined
+LC_CTYPE=fr_FR.UTF-8
+TERM=xterm
+TMPDIR=C:\Users\user\AppData\Local\Temp
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 158 Stepping 10, GenuineIntel
+TMP=C:\Users\user\AppData\Local\Temp
+TEMP=C:\Users\user\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5438)
+OS uptime: 0 days 1:21 hours
+
+CPU: total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 158 stepping 10 microcode 0xf4, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, rtm, adx, fma, vzeroupper, clflush, clflushopt, rdtscp, f16c
+Processor Information for all 12 processors :
+  Max Mhz: 3192, Current Mhz: 3192, Mhz Limit: 3192
+
+Memory: 4k page, system-wide physical 16158M (3846M free)
+TotalPageFile size 16158M (AvailPageFile size 50M)
+current process WorkingSet (physical memory assigned to process): 10M, peak: 10M
+current process commit charge ("private bytes"): 64M, peak: 318M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (21.0.2+13-LTS-58) for windows-amd64 JRE (21.0.2+13-LTS-58), built on 2024-01-05T18:32:24Z by "mach5one" with MS VC++ 17.1 (VS2022)
+
+END.
