@@ -2,6 +2,8 @@ package puissance_quatre.dorsal.taches;
 
 import ca.ntro.app.tasks.backend.BackendTasks;
 import static ca.ntro.app.tasks.backend.BackendTasks.*;
+
+import puissance_quatre.commun.messages.MsgInitialiserTutoriel;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
 import puissance_quatre.maquettes.MaquetteEtapes;
 
@@ -14,8 +16,6 @@ public class InitialiserTutoriel {
 
                     initialiserModeleTutoriel(subtasks);
 
-                    ModifierTutoriel.creerTaches(tasks);
-
                 });
     }
 
@@ -23,6 +23,8 @@ public class InitialiserTutoriel {
 
         subtasks.task("initialiserModeleTutoriel")
                 .waitsFor(model(ModeleTutoriel.class))
+                .waitsFor(message(MsgInitialiserTutoriel.class))
+
                 .executes(inputs -> {
 
                     ModeleTutoriel tutoriel = inputs.get(model(ModeleTutoriel.class));

@@ -2,8 +2,12 @@ package puissance_quatre.frontal.taches;
 
 import static ca.ntro.app.tasks.frontend.FrontendTasks.*;
 
+import ca.ntro.app.Ntro;
 import ca.ntro.app.tasks.frontend.FrontendTasks;
+import ca.ntro.ntro_app_fx_abstr.models.ModelSelectionsReader;
 import puissance_quatre.frontal.vues.VueTutoriel;
+import puissance_quatre.commun.messages.MsgInitialiserTutoriel;
+import puissance_quatre.commun.modeles.ModeleTutoriel;
 import puissance_quatre.frontal.SessionPuissanceQuatre;
 import puissance_quatre.frontal.vues.VueAccueil;
 import puissance_quatre.frontal.vues.VueRacine;
@@ -77,6 +81,14 @@ public class PremierAffichage {
                 .executes(inputs -> {
 
                     SessionPuissanceQuatre session = inputs.get(session(SessionPuissanceQuatre.class));
+
+                    String idSession = session.sessionId();
+
+                    Ntro.logger().info("session: " + idSession);
+
+                    session.setModelSelection(ModeleTutoriel.class, idSession);
+
+                    Ntro.newMessage(MsgInitialiserTutoriel.class).send();
 
                     session.envoyerEvtPourAfficherVueCourante();
 
