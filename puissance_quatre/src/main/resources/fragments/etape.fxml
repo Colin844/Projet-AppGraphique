@@ -11,32 +11,19 @@
         <HBox VBox.vgrow="ALWAYS">
             <Pane styleClass="grand-espace-horizontal"/>
             <HBox HBox.hgrow="ALWAYS" styleClass="conteneur,etape" fx:id="horizontalOuVertical">
-                <Button 
-                    fx:id="boutonProchaineEtape" 
-                    text="%prochaineEtape"
-                    styleClass="gros-bouton">
-                </Button>
                 <Pane minHeight="20" minWidth="20"/>
                 <Label
                     fx:id="labelNomPremiereEtape"
                     styleClass="gros-texte">
                 </Label>
                 <Pane minHeight="20" minWidth="20"/>
-                <Button 
-                    fx:id="boutonEtapePrecedente" 
-                    text="%etapePrecedente"
-                    styleClass="gros-bouton,bouton-rouge">
-                </Button>
             </HBox>
             <Pane styleClass="grand-espace-horizontal"/>
         </HBox>
         <Pane styleClass="petit-espace-vertical"/>
 
         <HBox VBox.vgrow="ALWAYS" styleClass="conteneur">
-            <ImageView>    
-                <image>
-                    <Image url="@/images/logo_puissance_quatre.png" />
-                </image>
+            <ImageView fx:id="monImageView" fitWidth="900" fitHeight="900">    
             </ImageView>
         </HBox>
     </VBox>

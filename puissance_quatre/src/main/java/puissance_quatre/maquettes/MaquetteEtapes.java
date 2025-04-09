@@ -3,6 +3,7 @@ package puissance_quatre.maquettes;
 import java.util.List;
 
 import ca.ntro.app.models.ModelValue;
+import puissance_quatre.commun.NomEtape;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
 
 public class MaquetteEtapes implements ModelValue {
@@ -11,11 +12,15 @@ public class MaquetteEtapes implements ModelValue {
 
         tutoriel.viderEtapes();
 
-        List<String> etapes = List.of("Étape 1",
-                "Étape 2",
-                "Étape 3",
-                "Étape 4",
-                "Étape 5");
+        List<String> etapes = List.of(NomEtape.UN.toString(),
+                NomEtape.DEUX.toString(),
+                NomEtape.TROIS.toString(),
+                NomEtape.QUATRE.toString(),
+                NomEtape.CINQ.toString(),
+                NomEtape.SIX.toString(),
+                NomEtape.SEPT.toString(),
+                NomEtape.HUIT.toString(),
+                NomEtape.NEUF.toString());
 
         for (String nomEtape : etapes) {
 

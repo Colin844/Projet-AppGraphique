@@ -51,14 +51,15 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
         vue.viderListeEtapes();
         for (Etapes etape : listeEtape) {
 
-            String nom = etape.getNom();
+            String nomBrut = etape.getNom();
+            boolean etapeActive = false;
 
             if (etape == getEtapeActuelle()) {
-                nom = "* " + nom;
-                vue.afficherEtapeActuelle(getEtapeActuelle());
+                etapeActive = true;
+                vue.afficherEtapeActuelle(etape);
             }
 
-            vue.ajouterEtape(nom);
+            vue.ajouterEtape(nomBrut, etapeActive);
 
         }
 

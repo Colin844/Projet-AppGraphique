@@ -9,6 +9,7 @@ public class Etapes implements ModelValue {
     private String id;
     private String nom;
     private String valeur;
+    private String nomImage;
 
     public Etapes() {
 
@@ -42,6 +43,14 @@ public class Etapes implements ModelValue {
         return valeur;
     }
 
+    public String getNomImage() {
+        return nomImage;
+    }
+
+    public void setNomImage(String nomImage) {
+        this.nomImage = nomImage;
+    }
+
     public FragmentEtape creerFragment(ViewLoader<FragmentEtape> viewLoaderEtape) {
         return viewLoaderEtape.createView();
     }
@@ -49,5 +58,4 @@ public class Etapes implements ModelValue {
     public void afficherSur(FragmentEtape fragment) {
         fragment.afficherEtape(nom);
     }
-
 }

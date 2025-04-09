@@ -34,20 +34,23 @@
         <ListView fx:id="listeEtapes" />
         <Label fx:id="labelEtapeActuelle"/>
 
-        <Button 
-            fx:id="boutonProchaineEtape" 
-            text="%prochaineEtape"
-            styleClass="gros-bouton"
-            id="bouton-prochaine-etape">
-        </Button>
+        <HBox VBox.Vgrow="ALWAYS">
+            <Button 
+                fx:id="boutonEtapePrecedente" 
+                text="%etapePrecedente"
+                styleClass="gros-bouton"
+                id="bouton-etape-precedente">
+            </Button>
 
-        <Button 
-            fx:id="boutonEtapePrecedente" 
-            text="%etapePrecedente"
-            styleClass="gros-bouton"
-            id="bouton-etape-precedente">
-        </Button>
-
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <Button 
+                fx:id="boutonProchaineEtape" 
+                text="%prochaineEtape"
+                styleClass="gros-bouton"
+                id="bouton-prochaine-etape">
+            </Button>
+        </HBox>
     </VBox>
     <VBox HBox.hgrow="ALWAYS">
         <HBox>

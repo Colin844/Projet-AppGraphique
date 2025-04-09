@@ -37,10 +37,6 @@
   -fx-cursor: hand;
 }
 
-#vue-accueil {
-  -fx-border-color: darkgreen;
-}
-
 .petit-espace-horizontal {
   -fx-min-width: 1em;
   -fx-max-width: 2em;
@@ -78,4 +74,37 @@
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.75), 4, 0, 0, 1);
   -fx-background-insets: 0, 0 0 5 0, 0 0 6 0, 0 0 7 0;
   -fx-background-radius: 8;
+}
+
+/* Style des cellules par défaut */
+#listeEtapes .list-cell {
+  -fx-padding: 10px;
+  -fx-background-color: linear-gradient(to right, #ffffff, #e6f7ff);
+  -fx-text-fill: black;
+  -fx-border-color: transparent;
+  -fx-border-radius: 5px;
+}
+
+/* Effet au survol */
+#listeEtapes .list-cell:hover {
+  -fx-background-color: linear-gradient(to right, #cce7ff, #99d6ff);
+  -fx-text-fill: black;
+  -fx-scale-x: 1.02;
+  -fx-scale-y: 1.02;
+  -fx-cursor: hand;
+}
+
+/* Étape actuelle en surbrillance */
+.list-cell.etape-actuelle {
+  -fx-background-color: linear-gradient(to right, #1e90ff, #0073e6);
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-border-color: darkblue;
+  -fx-border-width: 2px;
+  -fx-border-radius: 5px;
+}
+
+/* Effet de transition pour un changement de couleur fluide */
+#listeEtapes .list-cell {
+  -fx-transition: all 0.3s ease-in-out;
 }

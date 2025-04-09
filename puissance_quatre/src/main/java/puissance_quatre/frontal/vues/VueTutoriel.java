@@ -109,8 +109,16 @@ public class VueTutoriel extends ViewFx {
         listeEtapes.getItems().clear();
     }
 
-    public void ajouterEtape(String nom) {
-        listeEtapes.getItems().add(nom);
+    public void ajouterEtape(String nomBrutEtape, boolean etapeActive) {
+
+        String nomTraduit = this.resources().getString(nomBrutEtape);
+
+        if (etapeActive) {
+            nomTraduit = "* " + nomTraduit;
+        }
+
+        listeEtapes.getItems().add(nomTraduit);
+
     }
 
     public void afficherEtapeActuelle(Etapes etapeActuelle) {
