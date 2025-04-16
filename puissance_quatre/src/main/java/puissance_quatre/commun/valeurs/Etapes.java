@@ -10,6 +10,7 @@ public class Etapes implements ModelValue {
     private String nom;
     private String valeur;
     private String nomImage;
+    private boolean estComplete = false;
 
     public Etapes() {
 
@@ -29,6 +30,14 @@ public class Etapes implements ModelValue {
 
     public void setValeur(String valeur) {
         this.valeur = valeur;
+    }
+
+    public void setEstComplete(boolean estComplete) {
+        this.estComplete = estComplete;
+    }
+
+    public boolean getEstComplete() {
+        return estComplete;
     }
 
     public String getId() {

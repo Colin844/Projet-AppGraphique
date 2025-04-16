@@ -5,6 +5,7 @@ import static ca.ntro.app.tasks.backend.BackendTasks.*;
 import ca.ntro.app.tasks.backend.BackendTasks;
 import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
+import puissance_quatre.commun.messages.MsgTutorielTermine;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
 
 public class ModifierTutoriel {
@@ -20,6 +21,8 @@ public class ModifierTutoriel {
                     prochaineEtape(subtasks);
 
                     etapePrecedente(subtasks);
+
+                    tutorielTermine(subtasks);
 
                 });
     }
@@ -58,6 +61,25 @@ public class ModifierTutoriel {
                     ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
 
                     msgEtapePrecedente.appliquerA(modeleTutoriel);
+
+                });
+    }
+
+    private static void tutorielTermine(BackendTasks subTasks) {
+
+        subTasks.task("tutorielTermine")
+
+                .waitsFor(model(ModeleTutoriel.class))
+
+                .waitsFor(message(MsgTutorielTermine.class))
+
+                .executes(inputs -> {
+
+                    MsgTutorielTermine MsgTutorielTermine = inputs.get(message(MsgTutorielTermine.class));
+
+                    ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
+
+                    MsgTutorielTermine.appliquerA(modeleTutoriel);
 
                 });
     }
