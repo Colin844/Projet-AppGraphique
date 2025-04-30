@@ -53,8 +53,9 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
 
     public void afficherSur(VueTutoriel vue) {
         vue.viderListeEtapes();
-        for (Etapes etape : listeEtape) {
 
+        for (int i = 0; i < listeEtape.size(); i++) {
+            Etapes etape = listeEtape.get(i);
             String nomBrut = etape.getNom();
             boolean etapeActive = (etape == getEtapeActuelle());
 
@@ -62,7 +63,7 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
                 vue.afficherEtapeActuelle(etape);
             }
 
-            vue.ajouterEtape(nomBrut, etape, etapeActive);
+            vue.ajouterEtape(nomBrut, etape, etapeActive, i);
 
         }
 
@@ -74,6 +75,11 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
         } else {
             this.indiceEtapeCourante = 8;
         }
+    }
+
+    public void cocherEtape(int indiceEtape) {
+        this.listeEtape.get(indiceEtape).setEstComplete(true);
+
     }
 
     public void enregistrerEtapeComplete(Etapes etape) {

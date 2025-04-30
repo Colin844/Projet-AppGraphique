@@ -11,8 +11,10 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.Pane;
+import puissance_quatre.commun.messages.MsgEtapeCochee;
 import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
+import puissance_quatre.commun.messages.MsgToutesEtapesCompletees;
 import puissance_quatre.commun.modeles.ModeleTutoriel;
 import puissance_quatre.commun.monde2d.MondePuissanceQuatre2d;
 import puissance_quatre.commun.valeurs.Etapes;
@@ -112,7 +114,7 @@ public class VueTutoriel extends ViewFx {
         listeEtapes.getItems().clear();
     }
 
-    public void ajouterEtape(String nomBrutEtape, Etapes etape, boolean etapeActive) {
+    public void ajouterEtape(String nomBrutEtape, Etapes etape, boolean etapeActive, int indiceEtape) {
         String nomTraduit = this.resources().getString(nomBrutEtape);
 
         if (etapeActive) {
@@ -126,8 +128,20 @@ public class VueTutoriel extends ViewFx {
             boolean complete = checkBox.isSelected();
             etape.setEstComplete(complete);
 
+            Ntro.newMessage(MsgEtapeCochee.class)
+                    .setIndiceEtape(indiceEtape)
+                    .send();
+
             if (complete) {
                 afficherEtapeActuelle(etape);
+            }
+
+            boolean toutesCochees = listeEtapes.getItems().stream()
+                    .allMatch(check -> check.isSelected());
+
+            if (toutesCochees) {
+                Ntro.newMessage(MsgToutesEtapesCompletees.class)
+                        .send();
             }
         });
 

@@ -3,6 +3,7 @@ package puissance_quatre.dorsal.taches;
 import static ca.ntro.app.tasks.backend.BackendTasks.*;
 
 import ca.ntro.app.tasks.backend.BackendTasks;
+import puissance_quatre.commun.messages.MsgEtapeCochee;
 import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
 import puissance_quatre.commun.messages.MsgTutorielTermine;
@@ -21,6 +22,8 @@ public class ModifierTutoriel {
                     prochaineEtape(subtasks);
 
                     etapePrecedente(subtasks);
+
+                    etapeCochee(subtasks);
 
                     tutorielTermine(subtasks);
 
@@ -80,6 +83,25 @@ public class ModifierTutoriel {
                     ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
 
                     MsgTutorielTermine.appliquerA(modeleTutoriel);
+
+                });
+    }
+
+    private static void etapeCochee(BackendTasks subTasks) {
+
+        subTasks.task("etapeCochee")
+
+                .waitsFor(model(ModeleTutoriel.class))
+
+                .waitsFor(message(MsgEtapeCochee.class))
+
+                .executes(inputs -> {
+
+                    MsgEtapeCochee msgEtapeCochee = inputs.get(message(MsgEtapeCochee.class));
+
+                    ModeleTutoriel modeleTutoriel = inputs.get(model(ModeleTutoriel.class));
+
+                    msgEtapeCochee.appliquerA(modeleTutoriel);
 
                 });
     }
