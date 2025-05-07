@@ -60,5 +60,12 @@
                 </VBox>
             </ScrollPane>
         </HBox>
+        <HBox alignment="CENTER_RIGHT">
+            <Button 
+                fx:id="boutonEtapeCompletee" 
+                text="%etapeCompletee"
+                styleClass="gros-bouton"
+                id="bouton-etape-completee" />
+        </HBox>
     </VBox>
 </HBox>

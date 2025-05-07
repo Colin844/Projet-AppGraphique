@@ -3,19 +3,17 @@ package puissance_quatre.frontal.vues;
 import ca.ntro.app.Ntro;
 import ca.ntro.app.frontend.ViewFx;
 import ca.ntro.app.frontend.ViewLoader;
-import guru.nidi.graphviz.attribute.Size.Mode;
 import javafx.fxml.FXML;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.Pane;
+import puissance_quatre.commun.messages.MsgCocherEtapeActuelle;
 import puissance_quatre.commun.messages.MsgEtapeCochee;
 import puissance_quatre.commun.messages.MsgEtapePrecedente;
 import puissance_quatre.commun.messages.MsgProchaineEtape;
 import puissance_quatre.commun.messages.MsgToutesEtapesCompletees;
-import puissance_quatre.commun.modeles.ModeleTutoriel;
 import puissance_quatre.commun.monde2d.MondePuissanceQuatre2d;
 import puissance_quatre.commun.valeurs.Etapes;
 import puissance_quatre.frontal.controles.CanvasTutoriel;
@@ -44,6 +42,9 @@ public class VueTutoriel extends ViewFx {
     private Button boutonEtapePrecedente;
 
     @FXML
+    private Button boutonEtapeCompletee;
+
+    @FXML
     private Label labelEtapeActuelle;
 
     @FXML
@@ -70,6 +71,8 @@ public class VueTutoriel extends ViewFx {
 
         Ntro.assertNotNull(boutonEtapePrecedente);
 
+        Ntro.assertNotNull(boutonEtapeCompletee);
+
         Ntro.assertNotNull(canvasTutoriel);
 
         installerEvtRetourAccueil();
@@ -77,6 +80,8 @@ public class VueTutoriel extends ViewFx {
         initialiserBoutonProchaineEtape();
 
         initialiserBoutonEtapePrecedente();
+
+        initialiserBoutonEtapeCompletee();
 
     }
 
@@ -105,6 +110,16 @@ public class VueTutoriel extends ViewFx {
         boutonEtapePrecedente.setOnAction(evtFx -> {
 
             Ntro.newMessage(MsgEtapePrecedente.class)
+                    .send();
+
+        });
+    }
+
+    private void initialiserBoutonEtapeCompletee() {
+
+        boutonEtapeCompletee.setOnAction(evtFx -> {
+
+            Ntro.newMessage(MsgCocherEtapeActuelle.class)
                     .send();
 
         });

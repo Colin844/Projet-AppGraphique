@@ -82,6 +82,10 @@ public class ModeleTutoriel implements Model, WatchJson, WriteObjectGraph {
 
     }
 
+    public void cocherEtapeCourante() {
+        cocherEtape(indiceEtapeCourante);
+    }
+
     public void enregistrerEtapeComplete(Etapes etape) {
         etape.setEstComplete(true);
     }
