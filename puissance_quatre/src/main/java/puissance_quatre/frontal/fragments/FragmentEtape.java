@@ -39,22 +39,6 @@ public class FragmentEtape extends ViewFx {
         labelNomPremiereEtape.setText(nomTraduit);
 
         monImageView.setImage(new Image("/images/" + nomBrutEtape + ".PNG"));
-
-        /*
-         * String nomVariableTraduction = nomEtape.toLowerCase().replace("é",
-         * "e").replace(" ", "");
-         * 
-         * Ntro.logger().info("nomVariableTraduction = " + nomVariableTraduction);
-         * String nomTraduit = this.resources().getString(nomVariableTraduction);
-         * 
-         * labelNomPremiereEtape.setText(nomTraduit);
-         * 
-         * String nomImage = nomEtape.toLowerCase().replace(" ", "");
-         * 
-         * // monImageView.setImage(lesImagesParNom.get(nomEtape));
-         * monImageView.setImage(new Image("/images/" + nomImage + ".PNG"));
-         * 
-         */
     }
 
 }

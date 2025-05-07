@@ -18,11 +18,11 @@
   -fx-background-radius: 0.6em;
   -fx-background-color: linear-gradient(
       from 0% 93% to 0% 100%,
-      #a34313 0%,
-      #903b12 100%
+      #1e90ff 0%,
+      #0073e6 100%
     ),
-    #9d4024, #d86e3a,
-    radial-gradient(center 50% 50%, radius 100%, #d86e3a, #c54e2c);
+    #3399ff, #66b3ff,
+    radial-gradient(center 50% 50%, radius 100%, #66b3ff, #3399ff);
   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.75), 0.4em, 0, 0, 0.1em);
   -fx-font-weight: bold;
   -fx-font-size: 1.1em;
@@ -35,6 +35,27 @@
 
 .gros-bouton:hover {
   -fx-cursor: hand;
+  -fx-background-color: linear-gradient(
+    from 0% 93% to 0% 100%,
+    #3399ff 0%,
+    #005bb5 100%
+  );
+}
+
+#gros-texte {
+  -fx-font-size: 1.5em; /* Taille de police plus grande */
+  -fx-font-weight: bold; /* Texte en gras */
+  -fx-text-fill: #1e90ff; /* Couleur bleu clair */
+  -fx-effect: dropshadow(
+    gaussian,
+    rgba(0, 0, 0, 0.75),
+    0.2em,
+    0,
+    0,
+    0.1em
+  ); /* Ombre portée */
+  -fx-padding: 0.5em; /* Espacement interne */
+  -fx-alignment: center; /* Centrer le texte */
 }
 
 .petit-espace-horizontal {
@@ -62,12 +83,6 @@
   -fx-max-height: 20em;
 }
 
-.defilement {
-}
-
-.conteneu-etape {
-}
-
 .etape {
   -fx-padding: 8 15 15 15;
   -fx-background-color: derive(black, 75%);
@@ -76,10 +91,9 @@
   -fx-background-radius: 8;
 }
 
-/* Style des cellules par défaut */
 #listeEtapes .list-cell {
   -fx-padding: 10px;
-  -fx-background-color: linear-gradient(to right, #ffffff, #e6f7ff);
+  -fx-background-color: rgb(160, 180, 230);
   -fx-text-fill: black;
   -fx-border-color: transparent;
   -fx-border-radius: 5px;
@@ -94,7 +108,6 @@
   -fx-cursor: hand;
 }
 
-/* Étape actuelle en surbrillance */
 .list-cell.etape-actuelle {
   -fx-background-color: linear-gradient(to right, #1e90ff, #0073e6);
   -fx-text-fill: white;
@@ -104,7 +117,36 @@
   -fx-border-radius: 5px;
 }
 
-/* Effet de transition pour un changement de couleur fluide */
 #listeEtapes .list-cell {
   -fx-transition: all 0.3s ease-in-out;
+}
+
+/* Style pour les barres de défilement */
+.scroll-pane {
+  -fx-background-color: rgb(105, 130, 200);
+}
+
+.scroll-pane .viewport {
+  -fx-background-color: rgb(105, 130, 200);
+}
+.scroll-pane .scroll-bar:vertical {
+  -fx-background-color: transparent;
+  -fx-pref-width: 15px;
+}
+
+.scroll-pane .scroll-bar:vertical .track {
+  -fx-background-color: rgba(255, 255, 255, 0.2);
+  -fx-background-radius: 5;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb {
+  -fx-background-color: #2e3b55;
+  -fx-background-insets: 2;
+  -fx-background-radius: 5;
+}
+
+.scroll-pane .scroll-bar:vertical .increment-button,
+.scroll-pane .scroll-bar:vertical .decrement-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
 }

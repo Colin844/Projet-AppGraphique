@@ -5,8 +5,9 @@
     <?import javafx.scene.image.*?>  
 
     <VBox xmlns:fx="http://javafx.com/fxml"
-        fx:controller="puissance_quatre.frontal.fragments.FragmentEtape" 
-        styleClass="conteneur,vue-etape">
+      fx:controller="puissance_quatre.frontal.fragments.FragmentEtape" 
+      styleClass="conteneur,vue-etape"
+      stylesheets="@styleFragment.css">
         
         <HBox VBox.vgrow="ALWAYS">
             <Pane styleClass="grand-espace-horizontal"/>
