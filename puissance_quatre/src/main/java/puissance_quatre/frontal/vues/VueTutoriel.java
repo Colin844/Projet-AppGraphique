@@ -56,6 +56,9 @@ public class VueTutoriel extends ViewFx {
     @FXML
     private CanvasTutoriel canvasTutoriel;
 
+    @FXML
+    private Label titreTutoriel;
+
     @Override
     public void initialize() {
 

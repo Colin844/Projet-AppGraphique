@@ -18,6 +18,8 @@
         
         </CanvasTutoriel>
         
+        <Label fx:id="titreTutoriel" text="%tutoriel" styleClass="titre"/>
+        
         <ImageView>    
             <image>
                 <Image url="@/images/logo_puissance_quatre.png" />

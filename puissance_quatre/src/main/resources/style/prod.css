@@ -101,7 +101,7 @@
 
 /* Effet au survol */
 #listeEtapes .list-cell:hover {
-  -fx-background-color: linear-gradient(to right, #cce7ff, #99d6ff);
+  -fx-background-color: rgb(150, 200, 270);
   -fx-text-fill: black;
   -fx-scale-x: 1.02;
   -fx-scale-y: 1.02;
@@ -149,4 +149,13 @@
 .scroll-pane .scroll-bar:vertical .decrement-button {
   -fx-background-color: transparent;
   -fx-padding: 0;
+}
+
+#titreTutoriel {
+  -fx-font-size: 2em;
+  -fx-font-weight: bold;
+  -fx-text-fill: #14579b;
+  -fx-alignment: center;
+  -fx-padding: 0.5em;
+  -fx-underline: true;
 }
